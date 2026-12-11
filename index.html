@@ -260,28 +260,30 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
         </tbody>
       </table>
       </div>
-      <div class="rates">Taux de l'ETR simplifié : <span>2024 <b>15 %</b></span><span>2025 <b>16 %</b></span><span>2026 <b>17 %</b></span><span>2027* <b>17 %</b></span></div>
+      <div class="rates">Taux de l'ETR simplifié, selon l'année d'ouverture de l'exercice : <span>2024 <b>15 %</b></span><span>2025 <b>16 %</b></span><span>2026 <b>17 %</b></span><span>2027 <b>17 %</b></span></div>
     </div>
 
     <div class="card rise" id="calendrier" style="animation-delay:.3s">
-      <h2>Calendrier (exercice civil)</h2>
+      <h2>Calendrier <span class="hint" style="font-family:var(--sans)">— exercice clos au 31 janvier</span></h2>
+      <p class="hint" style="margin:-4px 0 12px">GIR, QDMTT suisse et IIR : dépôt unique à l'<strong>AFC (Berne)</strong>, qui transmet aux cantons.</p>
       <ul class="tl">
-        <li><b>2024</b>QDMTT suisse en vigueur</li>
-        <li><b>2025</b>IIR suisse en vigueur — 1er exercice avec IIR</li>
-        <li><b>30.06.2026</b>1er GIR (exercice 2024) — délai de 18 mois</li>
-        <li><b>31.03.2027</b>GIR 2025, 1er avec IIR — délai de 15 mois</li>
-        <li><b>2027*</b>Dernier exercice du CbCR Safe Harbour transitoire</li>
+        <li><b>Fait</b>Enregistrement unique du groupe auprès de l'AFC (OIMin)</li>
+        <li><b>31.07.2026</b>1er dépôt (exercice clos le 31.01.2025) : GIR et QDMTT suisse — 18 mois</li>
+        <li><b>30.04.2027</b>Exercice clos le 31.01.2026, <strong>1er avec IIR</strong> — 15 mois</li>
+        <li><b>30.04.2028</b>Exercice clos le 31.01.2027 — 15 mois</li>
+        <li><b>31.01.2028</b>Clôture du dernier exercice éligible au CbCR Safe Harbour transitoire</li>
       </ul>
       <div class="traps">
         <div><strong>Once out, always out</strong> : ne pas appliquer le safe harbour une année ferme définitivement la porte pour la juridiction.</div>
-        <div>* Extension 2027 issue du paquet OCDE «&nbsp;Side-by-Side&nbsp;» (janv. 2026), sous réserve de reprise en droit suisse.</div>
+        <div><strong>Extension confirmée en Suisse</strong> : CbCR Safe Harbour applicable aux exercices ouverts au plus tard le 31.12.2027 et clos au plus tard le 30.06.2029 (communication AFC 031 du 07.04.2026, via l'art. 2 al. 3 OIMin, sans modification de l'ordonnance).</div>
+        <div><strong>Alternative</strong> : safe harbour ETR simplifié permanent, admis par l'AFC pour les exercices ouverts dès le 31.12.2025.</div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Synthèse pédagogique au 11.12.2026, sans valeur de conseil fiscal. Références : règles types GloBE de l'OCDE et commentaires ; Safe Harbours and Penalty Relief (déc. 2022) ; orientations administratives 2023-2025 ; GloBE Information Return ; ordonnance suisse sur l'imposition minimale (OIMin). Dates et modalités à confirmer auprès de l'AFC et des autorités locales.</div>
+  <div class="wrap">Synthèse pédagogique au 11.12.2026, sans valeur de conseil fiscal. Références : règles types GloBE de l'OCDE et commentaires ; Safe Harbours and Penalty Relief (déc. 2022) ; orientations administratives 2023-2025 ; GloBE Information Return ; ordonnance suisse sur l'imposition minimale (OIMin) ; communication AFC 031 du 07.04.2026 (paquet « Side-by-Side »). Modalités des pays des filiales à confirmer localement.</div>
 </footer>
 
 <script>
@@ -293,7 +295,7 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
       loc: ["QDMTT simplifiée", "Mention du safe harbour, aucun calcul"],
       ch: ["IIR simplifiée", "Aucun impôt complémentaire pour X"],
       dec: [
-        "<b>Élection</b> du CbCR Safe Harbour transitoire pour la juridiction X, dans le GIR déposé par l'UPE suisse",
+        "<b>Élection</b> du CbCR Safe Harbour transitoire pour la juridiction X, dans le GIR déposé à l'AFC par l'UPE suisse",
         "<b>Test retenu</b> et ses données : CA et résultat avant impôt, ou impôts couverts simplifiés et ETR, ou montant de la SBIE",
         "Mention équivalente dans la déclaration QDMTT locale, si le pays X en exige une"
       ],
@@ -347,8 +349,8 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
       ch: ["IIR complète · payante", "(15 % − ETR) × bénéfice excédentaire × quote-part − QDMTT"],
       dec: [
         "<b>GIR complet</b> : sections juridictionnelle et par entité pour X",
-        "<b>Déclaration d'impôt complémentaire suisse</b> incluant le calcul de l'IIR",
-        "<b>Paiement</b> de l'IIR en Suisse"
+        "<b>Déclaration IIR</b> déposée à l'AFC (Berne), avec le calcul du montant dû",
+        "<b>Paiement</b> de l'IIR, perçue via l'AFC et les cantons"
       ],
       keep: [
         "Calcul GloBE complet de X : résultat GloBE, impôts couverts, SBIE, top-up",
