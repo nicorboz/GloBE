@@ -48,68 +48,55 @@ header.intro p{color:var(--ink-2);max-width:620px;font-size:15.5px}
 .fact b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2}
 .fact span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
 
-/* main grid */
-.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start;padding-bottom:28px}
-.main>*{min-width:0}
-
-/* tree */
-.tree{padding:24px 24px 20px}
-.tree-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+/* flow chart */
+#arbre{padding-bottom:22px;display:grid;gap:18px}
+.flow{padding:24px 28px 30px}
+.tree-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px;flex-wrap:wrap}
 .tree-head h2{font-size:20px}
 .hint{font-size:12px;color:var(--muted)}
-.start{display:inline-flex;align-items:center;gap:8px;margin-left:44px;font-size:13px;font-weight:600;color:#fff;background:var(--navy);padding:8px 14px;border-radius:999px}
-.srow{position:relative;padding-bottom:16px}
-.srow::before{content:"";position:absolute;left:17px;top:16px;bottom:0;width:2px;background:var(--navy)}
-.srow::after{content:"";position:absolute;left:12px;top:11px;width:12px;height:12px;border-radius:50%;background:var(--navy)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 196px;column-gap:40px;position:relative;padding-bottom:14px}
-.row>*{min-width:0}
-.row::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:var(--line);transition:background-color .45s var(--ease)}
-.dot{position:absolute;left:10px;top:17px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--line);z-index:1;transition:all .4s var(--ease)}
-.q{margin-left:44px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:opacity .4s,border-color .4s,box-shadow .4s}
-.q .n{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.q .t{font-weight:600;font-size:14.5px;line-height:1.35;margin-top:1px}
-.q .d{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
-.br{position:relative;align-self:center}
-.br::before{content:"";position:absolute;right:100%;top:50%;width:40px;height:2px;background:var(--line);transition:background-color .45s}
-.br .y{position:absolute;right:calc(100% + 8px);top:calc(50% - 19px);font-size:11px;font-weight:600;color:var(--muted)}
-.out{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:10px 12px 10px 40px;border-radius:12px;border:1.5px solid var(--c-line);background:var(--c-soft);color:var(--c);position:relative;transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .35s,filter .35s}
-.out .k{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:6px;background:var(--c);color:#fff;font:700 11px/20px var(--sans);text-align:center}
-.out b{display:block;font-size:13.5px;line-height:1.3}
-.out small{display:block;font-size:11.5px;color:var(--ink-2);opacity:.85;line-height:1.35;margin-top:1px}
-.out:hover{transform:translateX(3px)}
-.out:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.out[data-o=A]{--c:var(--A);--c-soft:var(--A-soft);--c-line:var(--A-line)}
-.out[data-o=B]{--c:var(--B);--c-soft:var(--B-soft);--c-line:var(--B-line)}
-.out[data-o=C]{--c:var(--C);--c-soft:var(--C-soft);--c-line:var(--C-line)}
-.out[data-o=D]{--c:var(--D);--c-soft:var(--D-soft);--c-line:var(--D-line)}
-.endout{margin-left:44px;position:relative;max-width:320px}
-.endout .y{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px}
-
-/* states */
-.tree .out{opacity:.5;filter:saturate(.55)}
-.tree .out.on{opacity:1;filter:none;box-shadow:0 10px 22px -14px rgba(14,27,44,.5);transform:translateX(4px)}
-.row.pass::before{background:var(--navy)}
-.row.pass .dot,.row.take .dot{background:var(--navy);border-color:var(--navy)}
-.row.take .q{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft)}
-.row.take .br::before{background:var(--navy)}
-.row.take .br .y,.endout.take .y{color:var(--navy)}
-.row.dim .q{opacity:.45}
-
-.matrix{margin-top:18px;border-top:1px solid var(--line-2);padding-top:14px}
-.matrix table{width:100%;border-collapse:collapse;font-size:12.5px}
-.matrix th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding:0 8px 6px}
-.matrix td{padding:6px 8px;border-top:1px solid var(--line-2);color:var(--ink-2)}
-.matrix tbody tr{cursor:pointer;transition:background-color .2s}
-.matrix tbody tr:hover{background:var(--bg)}
-.matrix tr.on{background:var(--navy-soft)}
-.matrix .k{display:inline-block;width:18px;height:18px;border-radius:5px;color:#fff;font:700 10.5px/18px var(--sans);text-align:center;margin-right:6px}
-.tg{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.tg.s{background:var(--A-soft);color:var(--A)}
-.tg.f{background:var(--C-soft);color:var(--C)}
-.tg.p{background:var(--D-soft);color:var(--D)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{display:block}
+.fgrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"s . . ." "q1 q2 q3 ." "a b c d";column-gap:64px;row-gap:34px}
+.fgrid{grid-template-rows:auto auto auto}
+.fgrid .fq,.fgrid .out{position:relative;z-index:1}
+#q1{grid-area:q1}#q2{grid-area:q2}#q3{grid-area:q3}
+.fgrid #q1,.fgrid #q2,.fgrid #q3{margin-bottom:38px}
+.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.edges path{fill:none;stroke:#CFCBC1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.edges .hot path{stroke:var(--navy);stroke-width:2.6}
+.edges text{font:600 11.5px var(--sans);fill:var(--muted);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.edges text.on{fill:var(--navy)}
+.start{grid-area:s;justify-self:center;align-self:start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#fff;background:var(--navy);padding:9px 16px;border-radius:999px;position:relative;z-index:1}
+.fq{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px 14px;transition:border-color .35s,box-shadow .35s,opacity .35s}
+.fq .n{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fq .n i{width:18px;height:18px;transform:rotate(45deg);border-radius:4px;background:var(--navy-soft);display:inline-grid;place-items:center;font-style:normal}
+.fq .n i b{transform:rotate(-45deg);font-size:10.5px;color:var(--navy)}
+.fq .t{font-weight:600;font-size:14.5px;line-height:1.35;margin-top:6px}
+.fq .d{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.fq.on{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft)}
+.out{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;cursor:pointer;padding:14px 16px;border-radius:14px;border:1.5px solid var(--c-line);background:var(--c-soft);color:var(--c);transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .35s,filter .35s}
+.out .hd{display:flex;align-items:center;gap:9px}
+.out .k{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;font:700 12px/24px var(--sans);text-align:center;flex:none}
+.out b{font-size:14.5px;line-height:1.25}
+.out .sm{font-size:12px;color:var(--ink-2);margin:4px 0 8px}
+.out .tagrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);padding-top:6px;border-top:1px solid rgba(14,27,44,.07)}
+.out:hover{transform:translateY(-3px)}
+.out:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.out[data-o=A]{grid-area:a;--c:var(--A);--c-soft:var(--A-soft);--c-line:var(--A-line)}
+.out[data-o=B]{grid-area:b;--c:var(--B);--c-soft:var(--B-soft);--c-line:var(--B-line)}
+.out[data-o=C]{grid-area:c;--c:var(--C);--c-soft:var(--C-soft);--c-line:var(--C-line)}
+.out[data-o=D]{grid-area:d;--c:var(--D);--c-soft:var(--D-soft);--c-line:var(--D-line)}
+.flow.sel .out{opacity:.55;filter:saturate(.6)}
+.flow.sel .out.on{opacity:1;filter:none;transform:translateY(-4px);box-shadow:0 14px 28px -16px rgba(14,27,44,.55);border-width:2px}
+.tg{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;font-style:normal}
+.tg.s{background:var(--A);color:#fff}
+.tg.f{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+.tg.p{background:var(--D);color:#fff}
 
 /* sheet */
-.sheet{padding:24px;position:sticky;top:72px;overflow:hidden}
+.sheet{padding:24px 28px;position:relative;overflow:hidden}
+.sheet-in{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:32px;align-items:start}
 .sheet::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c);transition:background-color .4s}
 .sheet-in{transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .sheet-in.swap{opacity:0;transform:translateY(6px)}
@@ -117,7 +104,7 @@ header.intro p{color:var(--ink-2);max-width:620px;font-size:15.5px}
 .sh-k{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 15px var(--sans);flex:none;transition:background-color .4s}
 .sh-top h2{font-size:22px}
 .sh-sub{font-size:13.5px;color:var(--ink-2);margin:6px 0 16px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .duo>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
 .duo .l{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .duo .v{font-weight:600;font-size:14px;margin:2px 0}
@@ -160,19 +147,23 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
 
 @media (max-width:980px){
   header.intro{grid-template-columns:1fr}
-  .main,.strip{grid-template-columns:1fr}
-  .sheet{position:static}
+  .strip{grid-template-columns:1fr}
+  .sheet-in{grid-template-columns:1fr 1fr}.sheet-in .c1{grid-column:1/-1}
+  .fgrid{column-gap:44px}
+}
+@media (max-width:820px){
+  .fgrid{grid-template-columns:1fr;grid-template-areas:"s" "q1" "a" "q2" "b" "q3" "c" "d";row-gap:40px}
+  .fgrid #q1,.fgrid #q2,.fgrid #q3{margin-bottom:0}
+  .edges,.legend{display:none}
+  .fgrid [data-m]::before{content:attr(data-m);position:absolute;top:-28px;left:50%;transform:translateX(-50%);font:600 11.5px var(--sans);color:var(--navy);background:var(--navy-soft);padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .sheet-in{grid-template-columns:1fr}
 }
 @media (max-width:620px){
   .wrap{padding:0 16px}
   .top nav{display:none}
   .facts{flex-wrap:wrap}.fact{flex:1 1 45%}
-  .row{grid-template-columns:1fr;row-gap:8px}
-  .br{margin-left:44px}.br::before{display:none}
-  .br .y{position:static;display:block;margin-bottom:4px}
   .duo{grid-template-columns:1fr}
-  .tree,.sheet{padding:18px}
-  .matrix{overflow-x:auto}
+  .flow,.sheet{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
@@ -191,7 +182,7 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
     <div class="rise">
       <div class="eyebrow">Vue macro · par juridiction de filiale</div>
       <h1>Trois questions, quatre issues</h1>
-      <p>Pour chaque pays où le groupe est présent : quel niveau de <strong>QDMTT</strong> dans le pays de la filiale, et quelle <strong>IIR</strong> pour l'UPE en Suisse. Cliquez sur une issue pour voir ce qu'il faut déclarer et ce qu'il faut conserver.</p>
+      <p>Pour chaque pays où le groupe est présent : quel niveau de <strong>QDMTT</strong> dans le pays de la filiale, et quelle <strong>IIR</strong> pour l'UPE en Suisse. Lisez de gauche à droite : chaque « Non » passe à la question suivante, chaque « Oui » descend vers l'issue. Cliquez sur une issue pour voir ce qu'il faut déclarer et conserver.</p>
     </div>
     <div class="facts rise" style="animation-delay:.08s">
       <div class="fact"><b>15 %</b><span>ETR minimum</span></div>
@@ -201,47 +192,29 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
     </div>
   </header>
 
-  <section class="main" id="arbre">
-    <!-- TREE -->
-    <div class="card tree rise" style="animation-delay:.12s">
-      <div class="tree-head"><h2>Arbre décisionnel</h2><span class="hint">Cliquez sur une issue</span></div>
-
-      <div class="srow"><span class="start">Filiale · juridiction X</span></div>
-
-      <div class="row">
-        <span class="dot"></span>
-        <div class="q"><div class="n">Question 1</div><div class="t">Un des 3 tests du CbCR Safe Harbour est-il satisfait ?</div><div class="d">De minimis, ETR simplifié ou profits de routine — voir <a href="#tests" style="color:inherit">les tests</a>.</div></div>
-        <div class="br"><span class="y">Oui</span><button class="out" data-o="A"><span class="k">A</span><b>Safe harbour CbCR</b><small>QDMTT et IIR simplifiées</small></button></div>
+  <section id="arbre">
+    <div class="card flow rise" id="flow" style="animation-delay:.12s">
+      <div class="tree-head">
+        <h2>Arbre décisionnel</h2>
+        <div class="legend">
+          <span><svg width="34" height="10"><path d="M2 5h26" stroke="#13294B" stroke-width="2.4"/><path d="M26 1l5 4-5 4" fill="none" stroke="#13294B" stroke-width="2"/></svg>« Non » : question suivante</span>
+          <span><svg width="10" height="24"><path d="M5 2v16" stroke="#13294B" stroke-width="2.4"/><path d="M1 16l4 5 4-5" fill="none" stroke="#13294B" stroke-width="2"/></svg>« Oui » : issue</span>
+          <span>Cliquez sur une issue</span>
+        </div>
       </div>
-
-      <div class="row">
-        <span class="dot"></span>
-        <div class="q"><div class="n">Question 2</div><div class="t">La juridiction X applique-t-elle une QDMTT qualifiée avec «&nbsp;QDMTT Safe Harbour&nbsp;» ?</div><div class="d">Statut reconnu par le Cadre inclusif de l'OCDE.</div></div>
-        <div class="br"><span class="y">Oui</span><button class="out" data-o="B"><span class="k">B</span><b>QDMTT Safe Harbour</b><small>QDMTT complète · IIR simplifiée</small></button></div>
-      </div>
-
-      <div class="row">
-        <span class="dot"></span>
-        <div class="q"><div class="n">Question 3</div><div class="t">L'ETR GloBE de la juridiction X atteint-il 15 % ?</div><div class="d">Calcul GloBE complet nécessaire pour répondre.</div></div>
-        <div class="br"><span class="y">Oui</span><button class="out" data-o="C"><span class="k">C</span><b>Aucun top-up</b><small>Déclarations complètes · 0 à payer</small></button></div>
-      </div>
-
-      <div class="endout"><span class="y">Non</span><button class="out" data-o="D"><span class="k">D</span><b>IIR due en Suisse</b><small>L'UPE suisse paie le top-up résiduel</small></button></div>
-
-      <div class="matrix">
-        <table>
-          <thead><tr><th>Issue</th><th>QDMTT (pays X)</th><th>IIR (UPE suisse)</th></tr></thead>
-          <tbody>
-            <tr data-o="A"><td><span class="k" style="background:var(--A)">A</span>Safe harbour CbCR</td><td><span class="tg s">Simplifiée</span></td><td><span class="tg s">Simplifiée</span></td></tr>
-            <tr data-o="B"><td><span class="k" style="background:var(--B)">B</span>QDMTT Safe Harbour</td><td><span class="tg f">Complète</span></td><td><span class="tg s">Simplifiée</span></td></tr>
-            <tr data-o="C"><td><span class="k" style="background:var(--C)">C</span>ETR ≥ 15 %</td><td><span class="tg f">Complète · 0</span></td><td><span class="tg f">Complète · 0</span></td></tr>
-            <tr data-o="D"><td><span class="k" style="background:var(--D)">D</span>ETR &lt; 15 %</td><td><span class="tg f">Absente ou partielle</span></td><td><span class="tg p">Complète · payante</span></td></tr>
-          </tbody>
-        </table>
+      <div class="fgrid" id="fgrid">
+        <svg class="edges" id="edges" aria-hidden="true"></svg>
+        <div class="start" id="nS">Filiale · juridiction X</div>
+        <div class="fq" id="q1"><div class="n"><i><b>1</b></i>Question 1</div><div class="t">Un des 3 tests du CbCR Safe Harbour est-il satisfait ?</div><div class="d">De minimis · ETR simplifié · profits de routine (<a href="#tests" style="color:inherit">détail</a>)</div></div>
+        <div class="fq" id="q2" data-m="Non à la question 1 ↓"><div class="n"><i><b>2</b></i>Question 2</div><div class="t">Le pays X applique-t-il une QDMTT qualifiée avec «&nbsp;QDMTT Safe Harbour&nbsp;» ?</div><div class="d">Statut reconnu par l'OCDE</div></div>
+        <div class="fq" id="q3" data-m="Non à la question 2 ↓"><div class="n"><i><b>3</b></i>Question 3</div><div class="t">L'ETR GloBE du pays X atteint-il 15 % ?</div><div class="d">Suppose le calcul GloBE complet</div></div>
+      <button class="out" data-o="A" id="oA" data-m="Oui ↓"><span class="hd"><span class="k">A</span><b>Safe harbour CbCR</b></span><span class="sm">Top-up réputé nul</span><span class="tagrow">QDMTT pays X <em class="tg s">Simplifiée</em></span><span class="tagrow">IIR Suisse <em class="tg s">Simplifiée</em></span></button>
+      <button class="out" data-o="B" id="oB" data-m="Oui ↓"><span class="hd"><span class="k">B</span><b>QDMTT Safe Harbour</b></span><span class="sm">Impôt perçu dans le pays X</span><span class="tagrow">QDMTT pays X <em class="tg f">Complète</em></span><span class="tagrow">IIR Suisse <em class="tg s">Simplifiée</em></span></button>
+      <button class="out" data-o="C" id="oC" data-m="Oui ↓"><span class="hd"><span class="k">C</span><b>Aucun top-up</b></span><span class="sm">Calcul complet, rien à payer</span><span class="tagrow">QDMTT pays X <em class="tg f">Complète · 0</em></span><span class="tagrow">IIR Suisse <em class="tg f">Complète · 0</em></span></button>
+      <button class="out" data-o="D" id="oD" data-m="Non à la question 3 ↓"><span class="hd"><span class="k">D</span><b>IIR due en Suisse</b></span><span class="sm">L'UPE paie le top-up résiduel</span><span class="tagrow">QDMTT pays X <em class="tg f">Insuffisante</em></span><span class="tagrow">IIR Suisse <em class="tg p">Payante</em></span></button>
       </div>
     </div>
 
-    <!-- SHEET -->
     <aside class="card sheet rise" id="sheet" style="animation-delay:.2s" aria-live="polite">
       <div class="sheet-in" id="sheetIn"></div>
     </aside>
@@ -362,37 +335,86 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
   };
 
   const sheet = document.getElementById('sheet'), inner = document.getElementById('sheetIn');
-  const rows = [...document.querySelectorAll('.row')], endout = document.querySelector('.endout');
-  const outs = [...document.querySelectorAll('.out')], trs = [...document.querySelectorAll('.matrix tbody tr')];
-  const depth = { A: 1, B: 2, C: 3, D: 4 };
+  const flow = document.getElementById('flow'), grid = document.getElementById('fgrid'), svg = document.getElementById('edges');
+  const outs = [...document.querySelectorAll('.out')];
+  const $ = id => document.getElementById(id);
+  const EDGES = {
+    s:  ['nS', 'q1', 'v', ''],
+    n1: ['q1', 'q2', 'h', 'Non'], n2: ['q2', 'q3', 'h', 'Non'], n3: ['q3', 'oD', 'elbow', 'Non'],
+    y1: ['q1', 'oA', 'v', 'Oui'], y2: ['q2', 'oB', 'v', 'Oui'], y3: ['q3', 'oC', 'v', 'Oui']
+  };
+  const ROUTE = { A: ['s', 'y1'], B: ['s', 'n1', 'y2'], C: ['s', 'n1', 'n2', 'y3'], D: ['s', 'n1', 'n2', 'n3'] };
+  const QS = { A: ['q1'], B: ['q1', 'q2'], C: ['q1', 'q2', 'q3'], D: ['q1', 'q2', 'q3'] };
+  const NS = 'http://www.w3.org/2000/svg';
+  let cur = null, geo = {};
+
+  const marker = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>`;
+
+  function layout() {
+    if (getComputedStyle(svg).display === 'none') return;
+    const g = grid.getBoundingClientRect();
+    const r = id => { const b = $(id).getBoundingClientRect(); return { l: b.left - g.left, r: b.right - g.left, t: b.top - g.top, b: b.bottom - g.top, cx: b.left - g.left + b.width / 2, cy: b.top - g.top + b.height / 2 }; };
+    geo = {};
+    for (const [k, [f, t, type, lbl]] of Object.entries(EDGES)) {
+      const A = r(f), B = r(t); let d, lx, ly, anchor = 'start';
+      if (type === 'v') { const x = A.cx; d = `M${x} ${A.b + 2}V${B.t - 4}`; lx = x + 10; ly = (A.b + B.t) / 2 + 4; }
+      else if (type === 'h') { const y = A.cy; d = `M${A.r + 2} ${y}H${B.l - 4}`; lx = (A.r + B.l) / 2; ly = y - 9; anchor = 'middle'; }
+      else { const y = A.cy, x = B.cx, rr = 14; d = `M${A.r + 2} ${y}H${x - rr}Q${x} ${y} ${x} ${y + rr}V${B.t - 4}`; lx = (A.r + x) / 2; ly = y - 9; anchor = 'middle'; }
+      geo[k] = { d, lx, ly, anchor, lbl };
+    }
+    paint(false);
+  }
+
+  function paint(animate) {
+    if (!geo.s) return;
+    const route = cur ? ROUTE[cur] : [];
+    let h = `<defs>${marker('ah', '#CFCBC1')}${marker('ahOn', '#13294B')}</defs><g class="base">`;
+    for (const [k, e] of Object.entries(geo)) h += `<path d="${e.d}" marker-end="url(#${route.includes(k) ? 'ahOn' : 'ah'})"/>`;
+    h += '</g><g class="hot">';
+    route.forEach(k => h += `<path data-k="${k}" d="${geo[k].d}"/>`);
+    h += '</g>';
+    for (const [k, e] of Object.entries(geo)) if (e.lbl) h += `<text x="${e.lx}" y="${e.ly}" text-anchor="${e.anchor}" class="${route.includes(k) ? 'on' : ''}">${e.lbl}</text>`;
+    svg.innerHTML = h;
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      [...svg.querySelectorAll('.hot path')].forEach((p, i) => {
+        const L = p.getTotalLength();
+        p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+        p.getBoundingClientRect();
+        p.style.transition = `stroke-dashoffset .32s cubic-bezier(.4,0,.2,1) ${i * .28}s`;
+        p.style.strokeDashoffset = 0;
+      });
+    }
+  }
+
   const li = a => a.map(x => `<li>${x}</li>`).join('');
   const render = k => {
     const o = O[k];
-    return `<div class="sh-top"><span class="sh-k">${k}</span><h2>${o.t}</h2></div>
+    return `<div class="c1"><div class="sh-top"><span class="sh-k">${k}</span><h2>${o.t}</h2></div>
       <p class="sh-sub">${o.s}</p>
       <div class="duo"><div><div class="l">QDMTT · pays X</div><div class="v">${o.loc[0]}</div><div class="x">${o.loc[1]}</div></div>
       <div><div class="l">IIR · UPE suisse</div><div class="v">${o.ch[0]}</div><div class="x">${o.ch[1]}</div></div></div>
-      <div class="lst"><h3>À déclarer <i>GIR et déclarations</i></h3><ul>${li(o.dec)}</ul>
-      <h3>À conserver <i>sur demande de l'AFC ou du fisc local</i></h3><ul>${li(o.keep)}</ul></div>
-      <p class="callout">${o.note}</p>`;
+      <p class="callout">${o.note}</p></div>
+      <div class="lst"><h3>À déclarer <i>GIR et déclarations</i></h3><ul>${li(o.dec)}</ul></div>
+      <div class="lst"><h3>À conserver <i>sur demande de l'AFC ou du fisc local</i></h3><ul>${li(o.keep)}</ul></div>`;
   };
-  let cur = null;
-  const select = k => {
+
+  const select = (k, scroll) => {
     if (k === cur) return; cur = k;
-    const d = depth[k];
-    rows.forEach((r, i) => { const n = i + 1;
-      r.classList.toggle('pass', n < d); r.classList.toggle('take', n === d); r.classList.toggle('dim', n > d); });
-    endout.classList.toggle('take', d === 4);
+    flow.classList.add('sel');
     outs.forEach(b => { const on = b.dataset.o === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    trs.forEach(t => t.classList.toggle('on', t.dataset.o === k));
+    ['q1', 'q2', 'q3'].forEach(q => $(q).classList.toggle('on', QS[k].includes(q)));
     sheet.style.setProperty('--c', `var(${O[k].c})`);
-    if (!inner.innerHTML) { inner.innerHTML = render(k); return; }
-    inner.classList.add('swap');
-    setTimeout(() => { inner.innerHTML = render(k); inner.classList.remove('swap'); }, 180);
+    paint(true);
+    const put = () => { inner.innerHTML = render(k); inner.classList.remove('swap'); };
+    if (!inner.innerHTML) put(); else { inner.classList.add('swap'); setTimeout(put, 180); }
+    if (scroll && innerWidth <= 820) sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  outs.forEach(b => b.addEventListener('click', () => select(b.dataset.o)));
-  trs.forEach(t => t.addEventListener('click', () => select(t.dataset.o)));
+  outs.forEach(b => b.addEventListener('click', () => select(b.dataset.o, true)));
+
+  new ResizeObserver(layout).observe(grid);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
   select('A');
+  layout();
 })();
 </script>
 </body>
