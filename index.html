@@ -164,6 +164,12 @@ header.intro p{color:var(--ink-2);max-width:640px;font-size:15.5px}
 .dt th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 12px 6px}
 .dt td{padding:7px 12px;border-top:1px solid var(--line-2);color:var(--ink-2)}
 .dt td:first-child{color:var(--ink)}
+.dt .cmp th span{font-weight:500;text-transform:none;letter-spacing:0;font-size:11px}
+.dt .cmp .hl{background:var(--A-soft)}
+.dt .cmp th.hl{color:var(--A)}
+.dt .cmp tr.tot td{font-weight:700;color:var(--ink)}
+.dt .na{font-size:11.5px;color:var(--muted)}
+.dt .gap{background:var(--surface);border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0;margin-bottom:10px}
 .dt .ko{color:var(--C);font-weight:700}.dt .ok{color:var(--A);font-weight:700}
 .recon{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12px}
 .recon span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--ink-2)}
@@ -315,16 +321,20 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
       <div class="dt">
         <h3>Pourquoi inclure les impôts différés ? Exemple à Hong Kong (taux 16,5 %)</h3>
         <p>Résultat comptable de 100, dont 40 d'amortissement fiscal accéléré. L'impôt courant suit la base fiscale (60) ; l'impôt différé rétablit l'impôt correspondant au résultat comptable.</p>
-        <table>
-          <thead><tr><th></th><th>Impôt courant seul (colonne CbCR)</th><th>Courant + différé (états qualifiés)</th></tr></thead>
+        <table class="cmp">
+          <thead><tr><th></th><th>CbCR fiscal<br><span>déclaration pays par pays</span></th><th class="hl">Test CbCR Safe Harbour<br><span>ETR simplifié</span></th></tr></thead>
           <tbody>
-            <tr><td>Résultat avant impôt</td><td>100</td><td>100</td></tr>
-            <tr><td>Impôt</td><td>60 × 16,5 % = 9,9</td><td>9,9 + 40 × 16,5 % = 16,5</td></tr>
-            <tr><td>ETR simplifié</td><td>9,9 %</td><td>16,5 %</td></tr>
-            <tr><td>Test à 16 % (exercice ouvert en 2025)</td><td class="ko">✕ Échoue</td><td class="ok">✓ Réussi</td></tr>
+            <tr><td>Source de l'impôt</td><td>Colonne « impôt dû de l'exercice »</td><td class="hl">Charge d'impôt des états qualifiés (Swiss GAAP RPC)</td></tr>
+            <tr><td>Impôt courant</td><td>60 × 16,5 % = 9,9</td><td class="hl">9,9</td></tr>
+            <tr><td>Impôt différé</td><td>exclu</td><td class="hl">40 × 16,5 % = 6,6</td></tr>
+            <tr class="tot"><td>Charge d'impôt retenue</td><td>9,9</td><td class="hl">16,5</td></tr>
+            <tr><td>Résultat avant impôt (CbCR)</td><td>100</td><td class="hl">100</td></tr>
+            <tr class="tot"><td>ETR</td><td>9,9 %</td><td class="hl">16,5 %</td></tr>
+            <tr><td>Test à 16 % (exercice ouvert en 2025)</td><td><span class="na">Ne sert pas au test</span><br><span class="ko">✕ Échouerait à tort</span></td><td class="hl"><span class="ok">✓ Réussi</span></td></tr>
           </tbody>
         </table>
-        <p>Sans les différés, un simple décalage temporel ferait échouer le test alors que Hong Kong n'est pas sous-imposé. L'effet joue aussi en sens inverse : l'activation d'un impôt différé actif (produit d'impôt) fait baisser l'ETR simplifié.</p>
+        <p class="gap">Écart entre les deux ETR : <strong>6,6 points</strong>, soit exactement l'impôt différé, absent du CbCR fiscal mais retenu pour le test.</p>
+        <p>Avec l'impôt du CbCR fiscal, un simple décalage temporel ferait échouer le test alors que Hong Kong n'est pas sous-imposé. L'effet joue aussi en sens inverse : l'activation d'un impôt différé actif (produit d'impôt) fait baisser l'ETR simplifié.</p>
         <h3 style="margin-top:14px">Réconciliation à conserver au dossier</h3>
         <div class="recon">
           <span>Impôt courant (CbCR)</span><i>+</i><span>Impôt différé (Swiss GAAP RPC 11)</span><i>−</i><span>Impôts non couverts</span><i>−</i><span>Positions fiscales incertaines</span><i>−</i><span>Différés exclus (orientations OCDE déc. 2023)</span><i>=</i><span class="eq">Impôts couverts simplifiés</span>
