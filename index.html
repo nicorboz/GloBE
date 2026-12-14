@@ -176,7 +176,7 @@ header.intro p{color:var(--ink-2);max-width:640px;font-size:15.5px}
 .bt .ref{position:absolute;left:calc(3/5.5*100%);top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ink);opacity:.55}
 .bar b{white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
 .ax{position:relative;height:16px}
-.bt .ref.r16{left:calc(4/5.5*100%);border-left-color:var(--amber);opacity:.9}
+.bt .ref.r16{left:calc(5/5.5*100%);border-left-color:var(--amber);opacity:.9}
 .ax .a16{color:var(--amber)}
 .gaps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-6px 0 18px}
 .gaps .gapline{margin:0;max-width:none}
@@ -218,6 +218,19 @@ header.intro p{color:var(--ink-2);max-width:640px;font-size:15.5px}
 .dt .cmp tr.tot td{font-weight:700;color:var(--ink)}
 .dt .na{font-size:11.5px;color:var(--muted)}
 .dt .gap{background:var(--surface);border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0;margin-bottom:10px}
+.dt .cmp4{width:100%;min-width:560px;border-collapse:collapse;font-size:12.5px;margin:12px 0;background:var(--surface);font-variant-numeric:tabular-nums;table-layout:fixed}
+.dt .cmp4 th{text-transform:none;letter-spacing:0;text-align:left;font-size:11.5px;font-weight:700;color:var(--ink);padding:8px 10px;border-bottom:2px solid var(--line);vertical-align:bottom}
+.dt .cmp4 th span{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.dt .cmp4 td{padding:7px 10px;border-top:1px solid var(--line-2);color:var(--ink-2);vertical-align:top}
+.dt .cmp4 td:first-child{color:var(--ink);font-weight:600;width:22%}
+.dt .cmp4 small{font-size:10.5px;color:var(--muted)}
+.dt .cmp4 .hl{background:var(--A-soft)}
+.dt .cmp4 th.hl{color:var(--A)}
+.dt .cmp4 .q{background:#FBF6EC}
+.dt .cmp4 tr.tot td{font-weight:700;color:var(--ink)}
+.dt .cmp4 tr.etr4 td{font-family:var(--serif);font-weight:500;font-size:17px}
+.dt .cmp4 tr.etr4 td:first-child{font-family:var(--sans);font-size:12.5px;font-weight:600}
+.dt .gaps{margin:0 0 10px}
 .dt .ko{color:var(--C);font-weight:700}.dt .ok{color:var(--A);font-weight:700}
 .recon{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12px}
 .recon span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--ink-2)}
@@ -351,14 +364,14 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
   <section class="card cg rise" id="plusvalue" style="animation-delay:.22s">
     <div class="eyebrow">Exemple · filiale à Hong Kong</div>
     <h2 style="font-size:21px;margin-top:4px">Taux statutaire de 16,5 %, mais un ETR HKMTT de 14,62 %</h2>
-    <p class="hyp">Hypothèses : bénéfice imposable à Hong Kong de <strong>100</strong> (impôt courant de 16,5) ; <strong>ajustement de normes</strong> au passage aux Swiss GAAP RPC de <strong>−3,84</strong>, qui réduit le résultat comptable sans toucher la base imposable et crée un <strong>produit d'impôt différé</strong> ; <strong>plus-value de 12,74</strong> issue de transactions bancaires, exonérée à Hong Kong ; résultat avant impôt de <strong>108,9</strong> (100 − 3,84 + 12,74) ; SBIE de 10 ; exercice ouvert en 2025.</p>
+    <p class="hyp">Hypothèses : bénéfice imposable à Hong Kong de <strong>100</strong> (impôt courant de 16,5) ; <strong>ajustement de normes</strong> au passage aux Swiss GAAP RPC de <strong>−3,84</strong>, qui réduit le résultat comptable sans toucher la base imposable et crée un <strong>produit d'impôt différé</strong> ; <strong>plus-value de 12,74</strong> issue de transactions bancaires, exonérée à Hong Kong ; résultat avant impôt de <strong>108,9</strong> (100 − 3,84 + 12,74) ; SBIE de 10 ; exercice ouvert en 2026 (taux transitoire de 17 %).</p>
 
     <div class="bars" id="bars">
       <div class="bar"><span class="bl">Statutaire (Hong Kong)<small>16,5 ÷ 100 (base imposable)</small></span><div class="bt"><i style="--v:16.5;background:var(--A)"></i><em class="ref"></em></div><b>16,50 %</b></div>
       <div class="bar"><span class="bl">CbCR fiscal<small>16,5 ÷ 108,9 · impôt courant seul</small></span><div class="bt"><i style="--v:15.15;background:#9AA3B0"></i><em class="ref"></em></div><b>15,15 %</b></div>
-      <div class="bar"><span class="bl">Test CbCR Safe Harbour<small>(16,5 − 0,63) ÷ 108,9 · seuil 16 %</small></span><div class="bt"><i style="--v:14.57;background:var(--amber)"></i><em class="ref"></em><em class="ref r16"></em></div><b>14,57 %</b></div>
+      <div class="bar"><span class="bl">Test CbCR Safe Harbour<small>(16,5 − 0,63) ÷ 108,9 · seuil 17 %</small></span><div class="bt"><i style="--v:14.57;background:var(--amber)"></i><em class="ref"></em><em class="ref r16"></em></div><b>14,57 %</b></div>
       <div class="bar"><span class="bl">HKMTT (GloBE)<small>(16,5 − 0,58) ÷ 108,9</small></span><div class="bt"><i style="--v:14.62;background:var(--C)"></i><em class="ref"></em></div><b>14,62 %</b></div>
-      <div class="axis"><span></span><div class="ax"><em style="left:0">12 %</em><em style="left:calc(3/5.5*100%)">15 %</em><em class="a16" style="left:calc(4/5.5*100%)">16 %</em></div><span></span></div>
+      <div class="axis"><span></span><div class="ax"><em style="left:0">12 %</em><em style="left:calc(3/5.5*100%)">15 %</em><em class="a16" style="left:calc(5/5.5*100%)">17 %</em></div><span></span></div>
     </div>
     <div class="gaps">
       <p class="gapline"><b>CbCR fiscal → test : −0,58 point.</b> Le test retient le produit d'impôt différé (0,63 ÷ 108,9), que le CbCR fiscal ignore.</p>
@@ -389,7 +402,7 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
         <tr><td>Conséquence</td>
           <td>Aucun impôt sur la plus-value</td>
           <td>Aucune : sert à l'analyse des risques</td>
-          <td><span class="res ko">✕ 14,57 % &lt; 16 %</span><br>Test échoué → HKMTT complète</td>
+          <td><span class="res ko">✕ 14,57 % &lt; 17 %</span><br>Test échoué → HKMTT complète</td>
           <td class="q"><span class="res ko">✕ 14,62 % &lt; 15 %</span><br>Top-up = 0,38 % × (108,9 − 10) = <strong>0,37</strong>, payé à Hong Kong<br><span class="go" style="background:var(--C)">Issue C · enjeu fiscal</span></td></tr>
       </tbody>
     </table>
@@ -421,21 +434,25 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
 
       <div class="dt">
         <h3>Pourquoi inclure les impôts différés ? Exemple à Hong Kong (taux 16,5 %)</h3>
-        <p>Bénéfice imposable de 100. Un <strong>ajustement de normes de −8</strong> au passage aux Swiss GAAP RPC réduit le résultat comptable à 92 sans toucher la base imposable. L'impôt courant suit la base fiscale ; le <strong>produit d'impôt différé</strong> ramène l'impôt au niveau du résultat comptable.</p>
-        <table class="cmp">
-          <thead><tr><th></th><th>CbCR fiscal<br><span>déclaration pays par pays</span></th><th class="hl">Test CbCR Safe Harbour<br><span>ETR simplifié</span></th></tr></thead>
+        <p>Mêmes angles et même méthode que l'exemple « Plus-values », sans plus-value pour isoler l'effet de l'impôt différé. Bénéfice imposable de <strong>100</strong> ; <strong>ajustement de normes de −8</strong> au passage aux Swiss GAAP RPC, qui réduit le résultat avant impôt à <strong>92</strong> sans toucher la base imposable et crée un <strong>produit d'impôt différé</strong> ; exercice ouvert en 2026 (taux transitoire de 17 %).</p>
+        <div class="tblw">
+        <table class="cmp4">
+          <thead><tr><th></th><th>Statutaire<br><span>Hong Kong</span></th><th>CbCR fiscal</th><th class="hl">Test CbCR<br><span>Safe Harbour</span></th><th class="q">HKMTT<br><span>GloBE</span></th></tr></thead>
           <tbody>
-            <tr><td>Source de l'impôt</td><td>Colonne « impôt dû de l'exercice »</td><td class="hl">Charge d'impôt des états qualifiés (Swiss GAAP RPC)</td></tr>
-            <tr><td>Impôt courant</td><td>100 × 16,5 % = 16,5</td><td class="hl">16,5</td></tr>
-            <tr><td>Impôt différé</td><td>exclu</td><td class="hl">−8 × 16,5 % = −1,32 <small>(produit)</small></td></tr>
-            <tr class="tot"><td>Charge d'impôt retenue</td><td>16,5</td><td class="hl">15,18</td></tr>
-            <tr><td>Résultat avant impôt (CbCR)</td><td>92</td><td class="hl">92</td></tr>
-            <tr class="tot"><td>ETR</td><td>17,93 %</td><td class="hl">16,50 %</td></tr>
-            <tr><td>Test à 17 % (exercice ouvert en 2026)</td><td><span class="na">Ne sert pas au test</span><br><span class="ko">✓ Réussirait à tort</span></td><td class="hl"><span class="ko">✕ Échoue</span></td></tr>
+            <tr><td>Résultat retenu</td><td>100 <small>(base imposable)</small></td><td>92</td><td class="hl">92</td><td class="q">92</td></tr>
+            <tr><td>Impôt courant</td><td>16,5</td><td>16,5</td><td class="hl">16,5</td><td class="q">16,5</td></tr>
+            <tr><td>Impôt différé</td><td>—</td><td>Exclu</td><td class="hl">−1,32 <small>(8 × 16,5 %)</small></td><td class="q">−1,20 <small>(8 × 15 %)</small></td></tr>
+            <tr class="tot"><td>Impôt retenu</td><td>16,5</td><td>16,5</td><td class="hl">15,18</td><td class="q">15,30</td></tr>
+            <tr class="tot etr4"><td>ETR</td><td>16,50 %</td><td>17,93 %</td><td class="hl">16,50 %</td><td class="q">16,63 %</td></tr>
+            <tr><td>Conséquence</td><td>—</td><td><span class="na">Ne sert pas au test</span><br><span class="ko">17,93 % ≥ 17 % : réussirait à tort</span></td><td class="hl"><span class="ko">✕ 16,50 % &lt; 17 %</span><br>HKMTT complète</td><td class="q"><span class="ok">✓ 16,63 % ≥ 15 %</span><br>Aucun top-up · issue B</td></tr>
           </tbody>
         </table>
-        <p class="gap">Écart entre les deux ETR : <strong>−1,43 point</strong>, soit exactement le produit d'impôt différé (1,32 ÷ 92), absent du CbCR fiscal mais retenu pour le test.</p>
-        <p>Avec l'impôt du CbCR fiscal, le test semblerait réussi alors qu'il échoue : un produit d'impôt différé fait baisser l'ETR simplifié. L'effet joue en sens inverse avec une charge d'impôt différé (par exemple un amortissement fiscal accéléré), qui fait monter l'ETR simplifié au-dessus de celui du CbCR fiscal.</p>
+        </div>
+        <div class="gaps">
+          <p class="gapline"><b>CbCR fiscal → test : −1,43 point.</b> Le test retient le produit d'impôt différé (1,32 ÷ 92), que le CbCR fiscal ignore.</p>
+          <p class="gapline"><b>Test → HKMTT : +0,13 point.</b> Recalculé à 15 %, le produit passe de 1,32 à 1,20 : l'ETR remonte légèrement.</p>
+        </div>
+        <p>Ici, le CbCR fiscal laisse croire que le test est réussi, alors qu'il échoue : il faut déposer la HKMTT complète, qui ne fait pourtant apparaître aucun top-up. Avec une charge d'impôt différé (par exemple un amortissement fiscal accéléré), l'écart jouerait en sens inverse.</p>
         <h3 style="margin-top:14px">Réconciliation à conserver au dossier</h3>
         <div class="recon">
           <span>Impôt courant (CbCR)</span><i>+</i><span>Impôt différé (Swiss GAAP RPC 11)</span><i>−</i><span>Impôts non couverts</span><i>−</i><span>Positions fiscales incertaines</span><i>−</i><span>Différés exclus (orientations OCDE déc. 2023)</span><i>=</i><span class="eq">Impôts couverts simplifiés</span>
