@@ -421,21 +421,21 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
 
       <div class="dt">
         <h3>Pourquoi inclure les impôts différés ? Exemple à Hong Kong (taux 16,5 %)</h3>
-        <p>Résultat comptable de 100, dont 40 d'amortissement fiscal accéléré. L'impôt courant suit la base fiscale (60) ; l'impôt différé rétablit l'impôt correspondant au résultat comptable.</p>
+        <p>Bénéfice imposable de 100. Un <strong>ajustement de normes de −8</strong> au passage aux Swiss GAAP RPC réduit le résultat comptable à 92 sans toucher la base imposable. L'impôt courant suit la base fiscale ; le <strong>produit d'impôt différé</strong> ramène l'impôt au niveau du résultat comptable.</p>
         <table class="cmp">
           <thead><tr><th></th><th>CbCR fiscal<br><span>déclaration pays par pays</span></th><th class="hl">Test CbCR Safe Harbour<br><span>ETR simplifié</span></th></tr></thead>
           <tbody>
             <tr><td>Source de l'impôt</td><td>Colonne « impôt dû de l'exercice »</td><td class="hl">Charge d'impôt des états qualifiés (Swiss GAAP RPC)</td></tr>
-            <tr><td>Impôt courant</td><td>60 × 16,5 % = 9,9</td><td class="hl">9,9</td></tr>
-            <tr><td>Impôt différé</td><td>exclu</td><td class="hl">40 × 16,5 % = 6,6</td></tr>
-            <tr class="tot"><td>Charge d'impôt retenue</td><td>9,9</td><td class="hl">16,5</td></tr>
-            <tr><td>Résultat avant impôt (CbCR)</td><td>100</td><td class="hl">100</td></tr>
-            <tr class="tot"><td>ETR</td><td>9,9 %</td><td class="hl">16,5 %</td></tr>
-            <tr><td>Test à 16 % (exercice ouvert en 2025)</td><td><span class="na">Ne sert pas au test</span><br><span class="ko">✕ Échouerait à tort</span></td><td class="hl"><span class="ok">✓ Réussi</span></td></tr>
+            <tr><td>Impôt courant</td><td>100 × 16,5 % = 16,5</td><td class="hl">16,5</td></tr>
+            <tr><td>Impôt différé</td><td>exclu</td><td class="hl">−8 × 16,5 % = −1,32 <small>(produit)</small></td></tr>
+            <tr class="tot"><td>Charge d'impôt retenue</td><td>16,5</td><td class="hl">15,18</td></tr>
+            <tr><td>Résultat avant impôt (CbCR)</td><td>92</td><td class="hl">92</td></tr>
+            <tr class="tot"><td>ETR</td><td>17,93 %</td><td class="hl">16,50 %</td></tr>
+            <tr><td>Test à 17 % (exercice ouvert en 2026)</td><td><span class="na">Ne sert pas au test</span><br><span class="ko">✓ Réussirait à tort</span></td><td class="hl"><span class="ko">✕ Échoue</span></td></tr>
           </tbody>
         </table>
-        <p class="gap">Écart entre les deux ETR : <strong>6,6 points</strong>, soit exactement l'impôt différé, absent du CbCR fiscal mais retenu pour le test.</p>
-        <p>Avec l'impôt du CbCR fiscal, un simple décalage temporel ferait échouer le test alors que Hong Kong n'est pas sous-imposé. L'effet joue aussi en sens inverse : l'activation d'un impôt différé actif (produit d'impôt) fait baisser l'ETR simplifié.</p>
+        <p class="gap">Écart entre les deux ETR : <strong>−1,43 point</strong>, soit exactement le produit d'impôt différé (1,32 ÷ 92), absent du CbCR fiscal mais retenu pour le test.</p>
+        <p>Avec l'impôt du CbCR fiscal, le test semblerait réussi alors qu'il échoue : un produit d'impôt différé fait baisser l'ETR simplifié. L'effet joue en sens inverse avec une charge d'impôt différé (par exemple un amortissement fiscal accéléré), qui fait monter l'ETR simplifié au-dessus de celui du CbCR fiscal.</p>
         <h3 style="margin-top:14px">Réconciliation à conserver au dossier</h3>
         <div class="recon">
           <span>Impôt courant (CbCR)</span><i>+</i><span>Impôt différé (Swiss GAAP RPC 11)</span><i>−</i><span>Impôts non couverts</span><i>−</i><span>Positions fiscales incertaines</span><i>−</i><span>Différés exclus (orientations OCDE déc. 2023)</span><i>=</i><span class="eq">Impôts couverts simplifiés</span>
