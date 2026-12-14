@@ -157,6 +157,18 @@ header.intro p{color:var(--ink-2);max-width:640px;font-size:15.5px}
 .vs th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 12px 6px;background:var(--bg)}
 .vs td{padding:8px 12px;border-top:1px solid var(--line-2);vertical-align:top;color:var(--ink-2)}
 .vs td:first-child{font-weight:600;color:var(--ink);width:22%}
+.dt{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.dt h3{font-family:var(--sans);font-size:13.5px;font-weight:700;margin:0 0 4px}
+.dt p{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.dt table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0;background:var(--surface);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.dt th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 12px 6px}
+.dt td{padding:7px 12px;border-top:1px solid var(--line-2);color:var(--ink-2)}
+.dt td:first-child{color:var(--ink)}
+.dt .ko{color:var(--C);font-weight:700}.dt .ok{color:var(--A);font-weight:700}
+.recon{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12px}
+.recon span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--ink-2)}
+.recon span.eq{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.recon i{font-style:normal;font-weight:700;color:var(--muted)}
 .tl{list-style:none;padding:0;margin:0;position:relative}
 .tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:var(--line)}
 .tl li{position:relative;padding:5px 0 5px 24px;font-size:13px;color:var(--ink-2);line-height:1.45}
@@ -292,12 +304,33 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
           <tr><td>De minimis</td><td>Chiffre d'affaires &lt; 10 M€ <em>et</em> résultat avant impôt &lt; 1 M€ (CbCR qualifié)</td></tr>
           <tr><td>ETR simplifié</td><td><strong>Impôts couverts simplifiés ÷ résultat avant impôt ≥ taux transitoire</strong><br>
             · Numérateur : charge d'impôt des <strong>états financiers qualifiés</strong> (ex. reporting Swiss GAAP RPC), <strong>impôts courants et différés</strong>, hors impôts non couverts et positions fiscales incertaines.<br>
-            · Dénominateur : résultat avant impôt du <strong>CbCR qualifié</strong>, lui-même issu des états financiers qualifiés.</td></tr>
+            · Dénominateur : résultat avant impôt du <strong>CbCR qualifié</strong>, lui-même issu des états financiers qualifiés.<br>
+            · Les colonnes d'impôt du CbCR (impôt payé, impôt dû de l'exercice) excluent les différés : elles ne servent pas au test.</td></tr>
           <tr><td>Profits de routine</td><td>Résultat avant impôt ≤ exclusion de substance (SBIE) — toujours satisfait en cas de perte</td></tr>
         </tbody>
       </table>
       </div>
       <div class="rates">Taux transitoire, selon l'année d'ouverture de l'exercice : <span>2024 <b>15 %</b></span><span>2025 <b>16 %</b></span><span>2026 <b>17 %</b></span><span>2027 <b>17 %</b></span></div>
+
+      <div class="dt">
+        <h3>Pourquoi inclure les impôts différés ? Exemple à Hong Kong (taux 16,5 %)</h3>
+        <p>Résultat comptable de 100, dont 40 d'amortissement fiscal accéléré. L'impôt courant suit la base fiscale (60) ; l'impôt différé rétablit l'impôt correspondant au résultat comptable.</p>
+        <table>
+          <thead><tr><th></th><th>Impôt courant seul (colonne CbCR)</th><th>Courant + différé (états qualifiés)</th></tr></thead>
+          <tbody>
+            <tr><td>Résultat avant impôt</td><td>100</td><td>100</td></tr>
+            <tr><td>Impôt</td><td>60 × 16,5 % = 9,9</td><td>9,9 + 40 × 16,5 % = 16,5</td></tr>
+            <tr><td>ETR simplifié</td><td>9,9 %</td><td>16,5 %</td></tr>
+            <tr><td>Test à 16 % (exercice ouvert en 2025)</td><td class="ko">✕ Échoue</td><td class="ok">✓ Réussi</td></tr>
+          </tbody>
+        </table>
+        <p>Sans les différés, un simple décalage temporel ferait échouer le test alors que Hong Kong n'est pas sous-imposé. L'effet joue aussi en sens inverse : l'activation d'un impôt différé actif (produit d'impôt) fait baisser l'ETR simplifié.</p>
+        <h3 style="margin-top:14px">Réconciliation à conserver au dossier</h3>
+        <div class="recon">
+          <span>Impôt courant (CbCR)</span><i>+</i><span>Impôt différé (Swiss GAAP RPC 11)</span><i>−</i><span>Impôts non couverts</span><i>−</i><span>Positions fiscales incertaines</span><i>−</i><span>Différés exclus (orientations OCDE déc. 2023)</span><i>=</i><span class="eq">Impôts couverts simplifiés</span>
+        </div>
+        <p style="margin-top:8px">L'impôt et le résultat avant impôt doivent provenir des mêmes états financiers qualifiés.</p>
+      </div>
 
       <div class="vs">
         <div class="h">Ne pas confondre : ETR simplifié (question 1) et ETR GloBE (question 2)</div>
