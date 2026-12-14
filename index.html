@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pilier 2 — Arbre décisionnel QDMTT &amp; IIR</title>
-<meta name="description" content="Arbre décisionnel macro Pilier 2 pour un groupe à UPE suisse : CbCR Safe Harbour, QDMTT, IIR et justificatifs à fournir.">
+<meta name="description" content="Pilier 2 — filiale à Hong Kong (HKMTT), UPE en Suisse : enjeux fiscaux et enjeux déclaratifs, CbCR Safe Harbour, QDMTT et IIR.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
   --navy:#13294B;--navy-soft:#E8EDF5;
   --A:#0E7A5C;--A-soft:#E2F1EB;--A-line:#A6D4C3;
   --B:#1F5FA8;--B-soft:#E5EEF9;--B-line:#B3CBEA;
-  --C:#5A6678;--C-soft:#EDEFF2;--C-line:#CDD2DA;
-  --D:#B0302A;--D-soft:#FBE8E6;--D-line:#EBB0AB;
+  --C:#B0302A;--C-soft:#FBE8E6;--C-line:#EBB0AB;
+  --amber:#9A5B00;--amber-soft:#FBF0DB;--amber-line:#EBC98C;
   --ease:cubic-bezier(.22,1,.36,1);
   --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -27,98 +27,119 @@ p,ul{margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 .eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(14,27,44,.04),0 10px 28px -16px rgba(14,27,44,.16)}
+.hint{font-size:12px;color:var(--muted)}
+
+/* country chips */
+.cc{display:inline-grid;place-items:center;height:18px;min-width:26px;padding:0 5px;border-radius:5px;font:700 10px/1 var(--sans);letter-spacing:.04em;color:#fff;flex:none}
+.cc.hk{background:#DE2910}.cc.ch{background:#D52B1E;position:relative;width:18px;min-width:18px;padding:0}
+.cc.ch::before,.cc.ch::after{content:"";position:absolute;background:#fff;left:50%;top:50%;transform:translate(-50%,-50%)}
+.cc.ch::before{width:11px;height:3.2px}.cc.ch::after{width:3.2px;height:11px}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
-.brand{font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.flag{width:20px;height:20px;border-radius:5px;background:#D52B1E;position:relative;flex:none}
-.flag::before,.flag::after{content:"";position:absolute;background:#fff;left:50%;top:50%;transform:translate(-50%,-50%)}
-.flag::before{width:12px;height:3.6px}.flag::after{width:3.6px;height:12px}
+.brand{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .top nav{display:flex;gap:4px}
 .top nav a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:999px;transition:color .2s,background-color .2s}
 .top nav a:hover{color:var(--ink);background:var(--surface)}
 
 /* header */
-header.intro{padding:40px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
-header.intro h1{font-size:clamp(30px,3.6vw,44px);margin:10px 0 10px}
-header.intro p{color:var(--ink-2);max-width:620px;font-size:15.5px}
-.facts{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.fact{background:var(--surface);padding:12px 16px;min-width:112px}
-.fact b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2}
-.fact span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
+header.intro{padding:36px 0 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+header.intro h1{font-size:clamp(28px,3.4vw,42px);margin:10px 0 10px}
+header.intro p{color:var(--ink-2);max-width:640px;font-size:15.5px}
+.keys{display:grid;gap:8px;min-width:300px}
+.key{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.key .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.key b{display:block;font-size:14px}
+.key span{font-size:12px;color:var(--muted);line-height:1.35;display:block}
+.ic.tax{background:var(--C-soft);color:var(--C)}
+.ic.dec{background:var(--B-soft);color:var(--B)}
 
-/* flow chart */
+/* flow */
 #arbre{padding-bottom:22px;display:grid;gap:18px}
-.flow{padding:24px 28px 30px}
-.tree-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.flow{padding:24px 28px 26px}
+.tree-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
 .tree-head h2{font-size:20px}
-.hint{font-size:12px;color:var(--muted)}
-.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);align-items:center}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend svg{display:block}
-.fgrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"s . . ." "q1 q2 q3 ." "a b c d";column-gap:64px;row-gap:34px}
-.fgrid{grid-template-rows:auto auto auto}
-.fgrid .fq,.fgrid .out{position:relative;z-index:1}
-#q1{grid-area:q1}#q2{grid-area:q2}#q3{grid-area:q3}
-.fgrid #q1,.fgrid #q2,.fgrid #q3{margin-bottom:38px}
+.fgrid{position:relative;display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));column-gap:56px;row-gap:0}
+.fgrid>*{min-width:0}
 .edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
-.edges path{fill:none;stroke:#CFCBC1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.edges path{fill:none;stroke:#CFCBC1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .edges .hot path{stroke:var(--navy);stroke-width:2.6}
 .edges text{font:600 11.5px var(--sans);fill:var(--muted);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .edges text.on{fill:var(--navy)}
-.start{grid-area:s;justify-self:center;align-self:start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#fff;background:var(--navy);padding:9px 16px;border-radius:999px;position:relative;z-index:1}
-.fq{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px 14px;transition:border-color .35s,box-shadow .35s,opacity .35s}
+.glabel{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);align-self:center}
+.start{grid-column:2;grid-row:1;justify-self:center;align-self:start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#fff;background:var(--navy);padding:8px 14px;border-radius:999px;position:relative;z-index:1;margin-bottom:30px}
+.fq{position:relative;z-index:1;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:56px;transition:border-color .35s,box-shadow .35s}
 .fq .n{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.fq .n i{width:18px;height:18px;transform:rotate(45deg);border-radius:4px;background:var(--navy-soft);display:inline-grid;place-items:center;font-style:normal}
-.fq .n i b{transform:rotate(-45deg);font-size:10.5px;color:var(--navy)}
 .fq .t{font-weight:600;font-size:14.5px;line-height:1.35;margin-top:6px}
 .fq .d{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
 .fq.on{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft)}
-.out{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;cursor:pointer;padding:14px 16px;border-radius:14px;border:1.5px solid var(--c-line);background:var(--c-soft);color:var(--c);transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .35s,filter .35s}
+#q1{grid-column:2;grid-row:2}#q2{grid-column:3;grid-row:2}
+.l-q{grid-column:1;grid-row:2;margin-bottom:56px}
+.l-o{grid-column:1;grid-row:3}
+
+.out{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;cursor:pointer;padding:13px 15px;border-radius:14px;border:1.5px solid var(--c-line);background:var(--c-soft);color:var(--c);grid-row:3;transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .35s,filter .35s}
 .out .hd{display:flex;align-items:center;gap:9px}
 .out .k{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;font:700 12px/24px var(--sans);text-align:center;flex:none}
 .out b{font-size:14.5px;line-height:1.25}
-.out .sm{font-size:12px;color:var(--ink-2);margin:4px 0 8px}
-.out .tagrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);padding-top:6px;border-top:1px solid rgba(14,27,44,.07)}
+.out .badge{align-self:flex-start;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--c);color:#fff}
 .out:hover{transform:translateY(-3px)}
 .out:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-.out[data-o=A]{grid-area:a;--c:var(--A);--c-soft:var(--A-soft);--c-line:var(--A-line)}
-.out[data-o=B]{grid-area:b;--c:var(--B);--c-soft:var(--B-soft);--c-line:var(--B-line)}
-.out[data-o=C]{grid-area:c;--c:var(--C);--c-soft:var(--C-soft);--c-line:var(--C-line)}
-.out[data-o=D]{grid-area:d;--c:var(--D);--c-soft:var(--D-soft);--c-line:var(--D-line)}
-.flow.sel .out{opacity:.55;filter:saturate(.6)}
-.flow.sel .out.on{opacity:1;filter:none;transform:translateY(-4px);box-shadow:0 14px 28px -16px rgba(14,27,44,.55);border-width:2px}
-.tg{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;font-style:normal}
-.tg.s{background:var(--A);color:#fff}
-.tg.f{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
-.tg.p{background:var(--D);color:#fff}
+.out[data-o=A]{grid-column:2;--c:var(--A);--c-soft:var(--A-soft);--c-line:var(--A-line)}
+.out[data-o=B]{grid-column:3;--c:var(--B);--c-soft:var(--B-soft);--c-line:var(--B-line)}
+.out[data-o=C]{grid-column:4;--c:var(--C);--c-soft:var(--C-soft);--c-line:var(--C-line)}
+
+/* lanes */
+.band{grid-column:1/-1;border-radius:12px;z-index:0}
+.band.hk{grid-row:4/6;background:#FBF3F1;margin-top:18px}
+.band.ch{grid-row:6/8;background:#F1F4F8;margin-top:10px}
+.lane{grid-column:1;display:flex;align-items:center;gap:8px;padding-left:12px;font-size:12.5px;font-weight:600;color:var(--ink-2);position:relative;z-index:1}
+.lane small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.cell{position:relative;z-index:1;display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:10px;font-size:12.5px;line-height:1.35;margin:6px 0;border:1px solid transparent;transition:opacity .35s,box-shadow .35s}
+.cell svg{flex:none;margin-top:1px}
+.cell b{display:block;font-size:13px}
+.cell span{color:var(--muted);font-size:11.5px}
+.cell.no{background:rgba(255,255,255,.75);color:var(--ink-2);border-color:var(--line)}
+.cell.pay{background:var(--C);color:#fff}.cell.pay span{color:rgba(255,255,255,.85)}
+.cell.light{background:var(--A-soft);color:var(--A);border-color:var(--A-line)}
+.cell.full{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+.r4{grid-row:4;margin-top:24px}.r5{grid-row:5;margin-bottom:6px}.r6{grid-row:6;margin-top:16px}.r7{grid-row:7;margin-bottom:6px}
+.c2{grid-column:2}.c3{grid-column:3}.c4{grid-column:4}
+.flow.sel .out:not(.on){opacity:.55;filter:saturate(.6)}
+.flow.sel .out.on{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(14,27,44,.55);border-width:2px}
+.flow.sel .cell:not(.on){opacity:.45}
+.flow.sel .cell.on{box-shadow:0 6px 16px -10px rgba(14,27,44,.45)}
+
+.legend2{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-2);font-size:12px;color:var(--muted)}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{width:14px;height:10px;border-radius:3px;display:inline-block}
 
 /* sheet */
 .sheet{padding:24px 28px;position:relative;overflow:hidden}
-.sheet-in{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:32px;align-items:start}
 .sheet::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c);transition:background-color .4s}
-.sheet-in{transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.sheet-in{display:grid;grid-template-columns:1fr 1.1fr 1.1fr;gap:30px;align-items:start;transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .sheet-in.swap{opacity:0;transform:translateY(6px)}
-.sh-top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
-.sh-k{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 15px var(--sans);flex:none;transition:background-color .4s}
-.sh-top h2{font-size:22px}
-.sh-sub{font-size:13.5px;color:var(--ink-2);margin:6px 0 16px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.duo>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
-.duo .l{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.duo .v{font-weight:600;font-size:14px;margin:2px 0}
-.duo .x{font-size:12px;color:var(--muted);line-height:1.4}
-.lst h3{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lst h3 i{font-style:normal;font-size:10.5px;letter-spacing:.02em;text-transform:none;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--navy-soft);color:var(--navy)}
-.lst ul{list-style:none;padding:0;margin:0 0 16px}
-.lst li{position:relative;padding:6px 0 6px 22px;border-top:1px solid var(--line-2);font-size:13.5px;color:var(--ink-2);line-height:1.45}
-.lst li::before{content:"";position:absolute;left:3px;top:13px;width:8px;height:8px;border-radius:2px;background:var(--c);opacity:.85}
-.lst li b{color:var(--ink);font-weight:600}
+.sh-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sh-k{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 15px var(--sans);flex:none}
+.sh-top h2{font-size:21px}
+.sh-sub{font-size:13.5px;color:var(--ink-2);margin:6px 0 14px}
 .callout{font-size:12.5px;color:var(--ink-2);background:var(--bg);border-left:3px solid var(--c);padding:9px 12px;border-radius:0 8px 8px 0}
+.ctry h3{font-family:var(--sans);font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.pillrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pillrow>div{border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.35}
+.pillrow .l{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8;display:block;margin-bottom:2px}
+.pillrow .no{background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.pillrow .pay{background:var(--C);color:#fff}
+.pillrow .light{background:var(--A-soft);color:var(--A);border:1px solid var(--A-line)}
+.pillrow .full{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+.lst h4{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.lst ul{list-style:none;padding:0;margin:0 0 12px}
+.lst li{position:relative;padding:5px 0 5px 18px;border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-2);line-height:1.45}
+.lst li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:2px;background:var(--c);opacity:.85}
+.lst li b{color:var(--ink);font-weight:600}
 
 /* bottom strip */
-.strip{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;padding-bottom:28px}
+.strip{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;padding-bottom:28px}
 .strip>*{min-width:0}
 .strip .card{padding:22px 24px}
 .strip h2{font-size:19px;margin-bottom:12px}
@@ -127,52 +148,68 @@ header.intro p{color:var(--ink-2);max-width:620px;font-size:15.5px}
 .tbl th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding:0 10px 8px 0}
 .tbl td{padding:8px 10px 8px 0;border-top:1px solid var(--line-2);vertical-align:top;color:var(--ink-2)}
 .tbl td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
-.rates{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.rates{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
 .rates span{border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--bg)}
 .rates b{color:var(--ink)}
+.vs{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vs .h{background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:8px 12px}
+.vs table{width:100%;border-collapse:collapse;font-size:12.5px}
+.vs th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 12px 6px;background:var(--bg)}
+.vs td{padding:8px 12px;border-top:1px solid var(--line-2);vertical-align:top;color:var(--ink-2)}
+.vs td:first-child{font-weight:600;color:var(--ink);width:22%}
 .tl{list-style:none;padding:0;margin:0;position:relative}
 .tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:var(--line)}
 .tl li{position:relative;padding:5px 0 5px 24px;font-size:13px;color:var(--ink-2);line-height:1.45}
 .tl li::before{content:"";position:absolute;left:0;top:10px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--navy)}
-.tl li b{color:var(--ink);font-variant-numeric:tabular-nums;display:inline-block;min-width:86px}
+.tl li b{color:var(--ink);font-variant-numeric:tabular-nums;display:block}
 .traps{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2);display:grid;gap:6px}
 .traps div{font-size:12.5px;color:var(--ink-2);line-height:1.45;padding-left:16px;position:relative}
-.traps div::before{content:"!";position:absolute;left:2px;top:0;font-weight:700;color:var(--D)}
+.traps div::before{content:"!";position:absolute;left:2px;top:0;font-weight:700;color:var(--C)}
 
 footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line)}
 
-/* entrance */
 .rise{opacity:0;transform:translateY(12px);animation:rise .7s var(--ease) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 
-@media (max-width:980px){
+@media (max-width:1060px){
   header.intro{grid-template-columns:1fr}
   .strip{grid-template-columns:1fr}
   .sheet-in{grid-template-columns:1fr 1fr}.sheet-in .c1{grid-column:1/-1}
-  .fgrid{column-gap:44px}
+  .fgrid{grid-template-columns:110px repeat(3,minmax(0,1fr));column-gap:36px}
 }
 @media (max-width:820px){
-  .fgrid{grid-template-columns:1fr;grid-template-areas:"s" "q1" "a" "q2" "b" "q3" "c" "d";row-gap:40px}
-  .fgrid #q1,.fgrid #q2,.fgrid #q3{margin-bottom:0}
-  .edges,.legend{display:none}
-  .fgrid [data-m]::before{content:attr(data-m);position:absolute;top:-28px;left:50%;transform:translateX(-50%);font:600 11.5px var(--sans);color:var(--navy);background:var(--navy-soft);padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .fgrid{display:flex;flex-direction:column;gap:8px}
+  .edges,.band,.lane,.glabel{display:none}
+  .start{align-self:flex-start;margin:0 0 10px}
+  .fq{margin:0 0 6px}
+  .out{margin:22px 0 4px}
+  .out::before{content:attr(data-m);position:absolute;top:-24px;left:0;font:600 11.5px var(--sans);color:var(--navy)}
+  .cell{margin:0}
+  .cell::after{content:attr(data-m);position:absolute;top:8px;right:10px;font:700 9.5px var(--sans);letter-spacing:.08em;opacity:.7}
+  #q1{order:1}.out[data-o=A]{order:2}.cA{order:3}
+  #q2{order:4;margin-top:22px}#q2::before{content:"Non à la question 1 → HKMTT complète ↓";position:absolute;top:-24px;left:0;font:600 11.5px var(--sans);color:var(--navy)}
+  .out[data-o=B]{order:5}.cB{order:6}.out[data-o=C]{order:7}.cC{order:8}
   .sheet-in{grid-template-columns:1fr}
 }
 @media (max-width:620px){
   .wrap{padding:0 16px}
   .top nav{display:none}
-  .facts{flex-wrap:wrap}.fact{flex:1 1 45%}
-  .duo{grid-template-columns:1fr}
+  .keys{min-width:0}
   .flow,.sheet{padding:18px}
+  .pillrow{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tax" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.6v6.8M10 6.2c-.3-.7-1-1.1-2-1.1-1.2 0-2 .6-2 1.4 0 1.9 4.1.9 4.1 2.9 0 .8-.9 1.5-2.1 1.5-1 0-1.8-.4-2.1-1.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 1.8h5.2L12.4 5v9.2H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 2v3.2h3.2M6 8h4.4M6 10.6h4.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+</svg>
 
 <div class="top">
   <div class="wrap">
-    <div class="brand"><span class="flag" aria-hidden="true"></span>Pilier 2 · Groupe à UPE suisse</div>
+    <div class="brand"><span class="cc hk">HK</span><span class="cc ch" aria-hidden="true"></span>Pilier 2 · Filiale à Hong Kong, UPE en Suisse</div>
     <nav aria-label="Sections"><a href="#arbre">Arbre</a><a href="#tests">Tests safe harbour</a><a href="#calendrier">Calendrier</a></nav>
   </div>
 </div>
@@ -180,38 +217,63 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
 <main class="wrap">
   <header class="intro">
     <div class="rise">
-      <div class="eyebrow">Vue macro · par juridiction de filiale</div>
-      <h1>Trois questions, quatre issues</h1>
-      <p>Pour chaque pays où le groupe est présent : quel niveau de <strong>QDMTT</strong> dans le pays de la filiale, et quelle <strong>IIR</strong> pour l'UPE en Suisse. Lisez de gauche à droite : chaque « Non » passe à la question suivante, chaque « Oui » descend vers l'issue. Cliquez sur une issue pour voir ce qu'il faut déclarer et conserver.</p>
+      <div class="eyebrow">Juridiction sous-imposée : Hong Kong · UPE : Suisse</div>
+      <h1>Qui paie, qui déclare ?</h1>
+      <p>Hong Kong applique une QDMTT, la <strong>HKMTT</strong> : si un impôt complémentaire est dû, il est payé <strong>à Hong Kong</strong>. En Suisse, l'UPE n'a alors qu'une <strong>obligation déclarative</strong> : une IIR simplifiée, sans impôt à payer.</p>
     </div>
-    <div class="facts rise" style="animation-delay:.08s">
-      <div class="fact"><b>15 %</b><span>ETR minimum</span></div>
-      <div class="fact"><b>2024</b><span>QDMTT suisse</span></div>
-      <div class="fact"><b>2025</b><span>IIR suisse</span></div>
-      <div class="fact"><b>—</b><span>UTPR non activée en Suisse</span></div>
+    <div class="keys rise" style="animation-delay:.08s">
+      <div class="key"><span class="ic tax"><svg width="18" height="18"><use href="#i-tax"/></svg></span><div><b>Enjeu fiscal</b><span>Un impôt complémentaire (top-up) est à payer</span></div></div>
+      <div class="key"><span class="ic dec"><svg width="18" height="18"><use href="#i-doc"/></svg></span><div><b>Enjeu déclaratif</b><span>Une déclaration à déposer, simplifiée ou complète</span></div></div>
     </div>
   </header>
 
   <section id="arbre">
     <div class="card flow rise" id="flow" style="animation-delay:.12s">
-      <div class="tree-head">
-        <h2>Arbre décisionnel</h2>
-        <div class="legend">
-          <span><svg width="34" height="10"><path d="M2 5h26" stroke="#13294B" stroke-width="2.4"/><path d="M26 1l5 4-5 4" fill="none" stroke="#13294B" stroke-width="2"/></svg>« Non » : question suivante</span>
-          <span><svg width="10" height="24"><path d="M5 2v16" stroke="#13294B" stroke-width="2.4"/><path d="M1 16l4 5 4-5" fill="none" stroke="#13294B" stroke-width="2"/></svg>« Oui » : issue</span>
-          <span>Cliquez sur une issue</span>
-        </div>
-      </div>
+      <div class="tree-head"><h2>Arbre décisionnel</h2><span class="hint">« Non » → question suivante · « Oui » ↓ issue · cliquez sur une issue</span></div>
+
       <div class="fgrid" id="fgrid">
         <svg class="edges" id="edges" aria-hidden="true"></svg>
-        <div class="start" id="nS">Filiale · juridiction X</div>
-        <div class="fq" id="q1"><div class="n"><i><b>1</b></i>Question 1</div><div class="t">Un des 3 tests du CbCR Safe Harbour est-il satisfait ?</div><div class="d">De minimis · ETR simplifié · profits de routine (<a href="#tests" style="color:inherit">détail</a>)</div></div>
-        <div class="fq" id="q2" data-m="Non à la question 1 ↓"><div class="n"><i><b>2</b></i>Question 2</div><div class="t">Le pays X applique-t-il une QDMTT qualifiée avec «&nbsp;QDMTT Safe Harbour&nbsp;» ?</div><div class="d">Statut reconnu par l'OCDE</div></div>
-        <div class="fq" id="q3" data-m="Non à la question 2 ↓"><div class="n"><i><b>3</b></i>Question 3</div><div class="t">L'ETR GloBE du pays X atteint-il 15 % ?</div><div class="d">Suppose le calcul GloBE complet</div></div>
-      <button class="out" data-o="A" id="oA" data-m="Oui ↓"><span class="hd"><span class="k">A</span><b>Safe harbour CbCR</b></span><span class="sm">Top-up réputé nul</span><span class="tagrow">QDMTT pays X <em class="tg s">Simplifiée</em></span><span class="tagrow">IIR Suisse <em class="tg s">Simplifiée</em></span></button>
-      <button class="out" data-o="B" id="oB" data-m="Oui ↓"><span class="hd"><span class="k">B</span><b>QDMTT Safe Harbour</b></span><span class="sm">Impôt perçu dans le pays X</span><span class="tagrow">QDMTT pays X <em class="tg f">Complète</em></span><span class="tagrow">IIR Suisse <em class="tg s">Simplifiée</em></span></button>
-      <button class="out" data-o="C" id="oC" data-m="Oui ↓"><span class="hd"><span class="k">C</span><b>Aucun top-up</b></span><span class="sm">Calcul complet, rien à payer</span><span class="tagrow">QDMTT pays X <em class="tg f">Complète · 0</em></span><span class="tagrow">IIR Suisse <em class="tg f">Complète · 0</em></span></button>
-      <button class="out" data-o="D" id="oD" data-m="Non à la question 3 ↓"><span class="hd"><span class="k">D</span><b>IIR due en Suisse</b></span><span class="sm">L'UPE paie le top-up résiduel</span><span class="tagrow">QDMTT pays X <em class="tg f">Insuffisante</em></span><span class="tagrow">IIR Suisse <em class="tg p">Payante</em></span></button>
+        <span class="band hk" aria-hidden="true"></span>
+        <span class="band ch" aria-hidden="true"></span>
+
+        <div class="start" id="nS"><span class="cc hk">HK</span>Exercice testé · Hong Kong</div>
+        <div class="glabel l-q">Questions<br><span style="text-transform:none;letter-spacing:0;font-weight:500">sur Hong Kong</span></div>
+
+        <div class="fq" id="q1"><div class="n">Question 1 · CbCR Safe Harbour</div><div class="t">Un des 3 tests est-il satisfait pour Hong Kong ?</div><div class="d">De minimis · ETR simplifié ≥ taux transitoire · profits de routine (<a href="#tests" style="color:inherit">détail</a>)</div></div>
+        <div class="fq" id="q2"><div class="n">Question 2 · HKMTT complète</div><div class="t">L'ETR GloBE de Hong Kong atteint-il 15 % ?</div><div class="d">Selon le calcul de la déclaration HKMTT complète, impôts différés inclus</div></div>
+
+        <div class="glabel l-o">Issues</div>
+        <button class="out" data-o="A" id="oA" data-m="Oui ↓"><span class="hd"><span class="k">A</span><b>Safe harbour CbCR</b></span><span class="badge">Aucun enjeu fiscal</span></button>
+        <button class="out" data-o="B" id="oB" data-m="Oui ↓"><span class="hd"><span class="k">B</span><b>ETR GloBE ≥ 15 %</b></span><span class="badge">Enjeu déclaratif seul</span></button>
+        <button class="out" data-o="C" id="oC" data-m="Non à la question 2 ↓"><span class="hd"><span class="k">C</span><b>ETR GloBE &lt; 15 %</b></span><span class="badge">Enjeu fiscal à Hong Kong</span></button>
+
+        <!-- lanes -->
+        <div class="lane r4"><span class="cc hk">HK</span><div>Hong Kong<small>Impôt</small></div></div>
+        <div class="lane r5"><span class="cc hk" style="visibility:hidden">HK</span><div><small>Déclaration</small></div></div>
+        <div class="lane r6"><span class="cc ch"></span><div>Suisse (UPE)<small>Impôt</small></div></div>
+        <div class="lane r7"><span class="cc ch" style="visibility:hidden"></span><div><small>Déclaration</small></div></div>
+
+        <div class="cell no r4 c2 cA" data-m="HK · IMPÔT"><svg width="15" height="15"><use href="#i-tax"/></svg><div><b>Aucun top-up</b><span>Réputé nul</span></div></div>
+        <div class="cell light r5 c2 cA" data-m="HK · DÉCL."><svg width="15" height="15"><use href="#i-doc"/></svg><div><b>HKMTT simplifiée</b><span>Élection du safe harbour</span></div></div>
+        <div class="cell no r6 c2 cA" data-m="CH · IMPÔT"><svg width="15" height="15"><use href="#i-tax"/></svg><div><b>Aucune IIR</b></div></div>
+        <div class="cell light r7 c2 cA" data-m="CH · DÉCL."><svg width="15" height="15"><use href="#i-doc"/></svg><div><b>GIR + IIR simplifiée</b><span>Safe harbour CbCR pour HK</span></div></div>
+
+        <div class="cell no r4 c3 cB" data-m="HK · IMPÔT"><svg width="15" height="15"><use href="#i-tax"/></svg><div><b>Aucun top-up</b><span>ETR ≥ 15 %</span></div></div>
+        <div class="cell full r5 c3 cB" data-m="HK · DÉCL."><svg width="15" height="15"><use href="#i-doc"/></svg><div><b>HKMTT complète</b><span>Calcul GloBE, montant nul</span></div></div>
+        <div class="cell no r6 c3 cB" data-m="CH · IMPÔT"><svg width="15" height="15"><use href="#i-tax"/></svg><div><b>Aucune IIR</b></div></div>
+        <div class="cell light r7 c3 cB" data-m="CH · DÉCL."><svg width="15" height="15"><use href="#i-doc"/></svg><div><b>GIR + IIR simplifiée</b><span>Top-up HK nul</span></div></div>
+
+        <div class="cell pay r4 c4 cC" data-m="HK · IMPÔT"><svg width="15" height="15"><use href="#i-tax"/></svg><div><b>Top-up HKMTT à payer</b><span>(15 % − ETR) × bénéfice excédentaire</span></div></div>
+        <div class="cell full r5 c4 cC" data-m="HK · DÉCL."><svg width="15" height="15"><use href="#i-doc"/></svg><div><b>HKMTT complète</b><span>Calcul GloBE + paiement</span></div></div>
+        <div class="cell no r6 c4 cC" data-m="CH · IMPÔT"><svg width="15" height="15"><use href="#i-tax"/></svg><div><b>Aucune IIR</b><span>Insuffisance comblée par la HKMTT</span></div></div>
+        <div class="cell light r7 c4 cC" data-m="CH · DÉCL."><svg width="15" height="15"><use href="#i-doc"/></svg><div><b>GIR + IIR simplifiée</b><span>QDMTT Safe Harbour (HKMTT)</span></div></div>
+      </div>
+
+      <div class="legend2">
+        <span><i style="background:var(--C)"></i>Impôt à payer</span>
+        <span><i style="background:#fff;border:1px solid var(--line)"></i>Aucun impôt</span>
+        <span><i style="background:var(--A-soft);border:1px solid var(--A-line)"></i>Déclaration simplifiée</span>
+        <span><i style="background:var(--amber-soft);border:1px solid var(--amber-line)"></i>Déclaration complète</span>
       </div>
     </div>
 
@@ -222,132 +284,106 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
 
   <section class="strip">
     <div class="card rise" id="tests" style="animation-delay:.25s">
-      <h2>Les 3 tests du CbCR Safe Harbour <span class="hint" style="font-family:var(--sans)">— un seul suffit</span></h2>
+      <h2>Question 1 — les 3 tests du CbCR Safe Harbour <span class="hint" style="font-family:var(--sans)">· un seul suffit</span></h2>
       <div class="tblw">
       <table class="tbl">
-        <thead><tr><th>Test</th><th>Condition (données du CbCR qualifié)</th><th>Données à déclarer</th></tr></thead>
+        <thead><tr><th>Test</th><th>Condition pour Hong Kong</th></tr></thead>
         <tbody>
-          <tr><td>De minimis</td><td>CA &lt; 10 M€ <em>et</em> résultat avant impôt &lt; 1 M€</td><td>CA, résultat avant impôt</td></tr>
-          <tr><td>ETR simplifié</td><td>Impôts couverts simplifiés ÷ résultat avant impôt ≥ taux de l'année</td><td>Impôts simplifiés, résultat avant impôt, ETR</td></tr>
-          <tr><td>Profits de routine</td><td>Résultat avant impôt ≤ exclusion de substance (SBIE) — couvre toute perte ou résultat nul</td><td>Résultat avant impôt, montant SBIE</td></tr>
+          <tr><td>De minimis</td><td>Chiffre d'affaires &lt; 10 M€ <em>et</em> résultat avant impôt &lt; 1 M€ (CbCR qualifié)</td></tr>
+          <tr><td>ETR simplifié</td><td><strong>Impôts couverts simplifiés ÷ résultat avant impôt ≥ taux transitoire</strong><br>
+            · Numérateur : charge d'impôt des <strong>états financiers qualifiés</strong> (ex. reporting Swiss GAAP RPC), <strong>impôts courants et différés</strong>, hors impôts non couverts et positions fiscales incertaines.<br>
+            · Dénominateur : résultat avant impôt du <strong>CbCR qualifié</strong>, lui-même issu des états financiers qualifiés.</td></tr>
+          <tr><td>Profits de routine</td><td>Résultat avant impôt ≤ exclusion de substance (SBIE) — toujours satisfait en cas de perte</td></tr>
         </tbody>
       </table>
       </div>
-      <div class="rates">Taux de l'ETR simplifié, selon l'année d'ouverture de l'exercice : <span>2024 <b>15 %</b></span><span>2025 <b>16 %</b></span><span>2026 <b>17 %</b></span><span>2027 <b>17 %</b></span></div>
+      <div class="rates">Taux transitoire, selon l'année d'ouverture de l'exercice : <span>2024 <b>15 %</b></span><span>2025 <b>16 %</b></span><span>2026 <b>17 %</b></span><span>2027 <b>17 %</b></span></div>
+
+      <div class="vs">
+        <div class="h">Ne pas confondre : ETR simplifié (question 1) et ETR GloBE (question 2)</div>
+        <table>
+          <thead><tr><th></th><th>ETR simplifié · CbCR Safe Harbour</th><th>ETR GloBE · HKMTT complète</th></tr></thead>
+          <tbody>
+            <tr><td>Impôts</td><td>Charge d'impôt comptable (courant + différé), retraitements limités</td><td>Impôts couverts ajustés : différés recalculés à 15 %, reprises, retraitements GloBE</td></tr>
+            <tr><td>Résultat</td><td>Résultat avant impôt du CbCR</td><td>Résultat GloBE (retraité)</td></tr>
+            <tr><td>Seuil</td><td>Taux transitoire : 15 / 16 / 17 %</td><td>15 %</td></tr>
+            <tr><td>Effet</td><td>Top-up réputé nul</td><td>Top-up = (15 % − ETR) × (résultat GloBE − SBIE)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div class="card rise" id="calendrier" style="animation-delay:.3s">
-      <h2>Calendrier <span class="hint" style="font-family:var(--sans)">— exercice clos au 31 janvier</span></h2>
-      <p class="hint" style="margin:-4px 0 12px">GIR, QDMTT suisse et IIR : dépôt unique à l'<strong>AFC (Berne)</strong>, qui transmet aux cantons.</p>
+      <h2>Calendrier <span class="hint" style="font-family:var(--sans)">· exercice clos au 31 janvier</span></h2>
       <ul class="tl">
         <li><b>Fait</b>Enregistrement unique du groupe auprès de l'AFC (OIMin)</li>
-        <li><b>31.07.2026</b>1er dépôt (exercice clos le 31.01.2025) : GIR et QDMTT suisse — 18 mois</li>
-        <li><b>30.04.2027</b>Exercice clos le 31.01.2026, <strong>1er avec IIR</strong> — 15 mois</li>
-        <li><b>30.04.2028</b>Exercice clos le 31.01.2027 — 15 mois</li>
-        <li><b>31.01.2028</b>Clôture du dernier exercice éligible au CbCR Safe Harbour transitoire</li>
+        <li><b>31.07.2026</b>Exercice clos le 31.01.2025 : GIR et QDMTT suisse. À Hong Kong, ni HKMTT ni IIR suisse : exercice ouvert avant le 1.1.2025.</li>
+        <li><b>30.04.2027</b>Exercice clos le 31.01.2026 : <strong>1er exercice avec HKMTT et IIR suisse</strong>. Dépôts en Suisse à l'AFC (Berne) ; délai HKMTT à vérifier auprès de l'IRD de Hong Kong.</li>
+        <li><b>31.01.2028</b>Clôture du dernier exercice éligible au CbCR Safe Harbour transitoire (communication AFC 031 du 07.04.2026).</li>
       </ul>
       <div class="traps">
-        <div><strong>Once out, always out</strong> : ne pas appliquer le safe harbour une année ferme définitivement la porte pour la juridiction.</div>
-        <div><strong>Extension confirmée en Suisse</strong> : CbCR Safe Harbour applicable aux exercices ouverts au plus tard le 31.12.2027 et clos au plus tard le 30.06.2029 (communication AFC 031 du 07.04.2026, via l'art. 2 al. 3 OIMin, sans modification de l'ordonnance).</div>
-        <div><strong>Alternative</strong> : safe harbour ETR simplifié permanent, admis par l'AFC pour les exercices ouverts dès le 31.12.2025.</div>
+        <div><strong>Once out, always out</strong> : ne pas appliquer le safe harbour une année ferme définitivement la porte pour Hong Kong.</div>
+        <div><strong>Statut de la HKMTT</strong> : vérifier qu'elle figure au registre central de l'OCDE comme QDMTT qualifiée avec QDMTT Safe Harbour. À défaut, l'UPE suisse calcule l'IIR et impute la HKMTT payée : seul un résiduel serait dû en Suisse.</div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Synthèse pédagogique au 11.12.2026, sans valeur de conseil fiscal. Références : règles types GloBE de l'OCDE et commentaires ; Safe Harbours and Penalty Relief (déc. 2022) ; orientations administratives 2023-2025 ; GloBE Information Return ; ordonnance suisse sur l'imposition minimale (OIMin) ; communication AFC 031 du 07.04.2026 (paquet « Side-by-Side »). Modalités des pays des filiales à confirmer localement.</div>
+  <div class="wrap">Synthèse pédagogique au 14.12.2026, sans valeur de conseil fiscal. Références : règles types GloBE de l'OCDE et commentaires ; Safe Harbours and Penalty Relief (déc. 2022) et orientations administratives ; GloBE Information Return ; OIMin et communication AFC 031 du 07.04.2026 ; législation de Hong Kong sur l'impôt minimum (HKMTT et IIR, exercices ouverts dès le 1.1.2025). Modalités de dépôt à Hong Kong à confirmer auprès de l'IRD.</div>
 </footer>
 
 <script>
 (() => {
+  const KEEP_SH = [
+    "<b>CbCR qualifié</b> et réconciliation avec le reporting de consolidation (ex. Swiss GAAP RPC)",
+    "<b>Calcul des impôts couverts simplifiés</b> : charge d'impôt courante et différée, impôts non couverts et positions incertaines exclus",
+    "<b>Calcul de la SBIE</b>, si le test des profits de routine est retenu",
+    "<b>Historique</b> : Hong Kong n'a jamais quitté le safe harbour (once out, always out)"
+  ];
   const O = {
-    A: {
-      t: "Safe harbour CbCR", c: "--A",
-      s: "Le top-up de la juridiction X est réputé nul. Aucun calcul GloBE n'est requis, ni dans le pays X ni en Suisse.",
-      loc: ["QDMTT simplifiée", "Mention du safe harbour, aucun calcul"],
-      ch: ["IIR simplifiée", "Aucun impôt complémentaire pour X"],
-      dec: [
-        "<b>Élection</b> du CbCR Safe Harbour transitoire pour la juridiction X, dans le GIR déposé à l'AFC par l'UPE suisse",
-        "<b>Test retenu</b> et ses données : CA et résultat avant impôt, ou impôts couverts simplifiés et ETR, ou montant de la SBIE",
-        "Mention équivalente dans la déclaration QDMTT locale, si le pays X en exige une"
-      ],
-      keep: [
-        "<b>CbCR qualifié</b> de l'exercice, établi à partir des états financiers qualifiés",
-        "<b>Réconciliation</b> CbCR ↔ reporting de consolidation, par entité",
-        "<b>Calcul des impôts couverts simplifiés</b> : impôts non couverts et positions fiscales incertaines exclus",
-        "<b>Calcul de la SBIE</b> (masse salariale, actifs corporels), si le test des profits de routine est retenu",
-        "<b>Historique d'éligibilité</b> : preuve que la juridiction n'a jamais quitté le safe harbour",
-        "<b>Revue des montages d'arbitrage hybride</b> (orientations OCDE de déc. 2023)"
-      ],
-      note: "Le safe harbour dispense de calculer, pas de déclarer : le GIR reste dû."
-    },
-    B: {
-      t: "QDMTT Safe Harbour", c: "--B",
-      s: "Le pays X perçoit lui-même l'impôt complémentaire via une QDMTT reconnue. En Suisse, le top-up IIR pour X est réputé nul.",
-      loc: ["QDMTT complète", "Calcul local ; paiement si ETR < 15 %"],
-      ch: ["IIR simplifiée", "Pas de calcul IIR pour X"],
-      dec: [
-        "<b>Application du QDMTT Safe Harbour</b> pour la juridiction X, dans le GIR",
-        "<b>Montant de QDMTT</b> déterminé dans le pays X (données juridictionnelles du GIR)"
-      ],
-      keep: [
-        "<b>Statut de la juridiction X</b> : QDMTT qualifiée bénéficiant du QDMTT Safe Harbour, selon le registre publié par l'OCDE",
-        "<b>Déclaration QDMTT locale</b> déposée et <b>preuve de paiement</b>",
-        "<b>Référentiel comptable</b> utilisé pour la QDMTT (normes locales ou de consolidation)",
-        "Calcul GloBE local servant de base à la QDMTT"
-      ],
-      note: "L'effort reste dans le pays X ; en Suisse, aucun calcul de top-up ni paiement pour cette juridiction."
-    },
-    C: {
-      t: "Aucun top-up", c: "--C",
-      s: "L'ETR GloBE de X est d'au moins 15 % : rien à payer. Mais c'est le calcul complet qui le démontre, il n'y a donc pas d'exemption déclarative.",
-      loc: ["QDMTT complète", "Montant nul"],
-      ch: ["IIR complète", "Montant nul"],
-      dec: [
-        "<b>Section juridictionnelle complète</b> du GIR : résultat GloBE, impôts couverts ajustés, ETR",
-        "Déclaration QDMTT locale à zéro, si le pays X en exige une"
-      ],
-      keep: [
-        "<b>Retraitements GloBE</b> entité par entité",
-        "<b>Impôts différés</b> recalculés à 15 % et suivi des reprises",
-        "Rapprochement avec les comptes de consolidation"
-      ],
-      note: "Piste : vérifier si un test du safe harbour (question 1) n'aurait pas pu s'appliquer, pour éviter ce calcul."
-    },
-    D: {
-      t: "IIR due en Suisse", c: "--D",
-      s: "L'ETR GloBE de X est inférieur à 15 % et le pays X ne capte pas tout le top-up. L'UPE suisse paie le résiduel.",
-      loc: ["QDMTT absente ou partielle", "Toute QDMTT qualifiée payée s'impute"],
-      ch: ["IIR complète · payante", "(15 % − ETR) × bénéfice excédentaire × quote-part − QDMTT"],
-      dec: [
-        "<b>GIR complet</b> : sections juridictionnelle et par entité pour X",
-        "<b>Déclaration IIR</b> déposée à l'AFC (Berne), avec le calcul du montant dû",
-        "<b>Paiement</b> de l'IIR, perçue via l'AFC et les cantons"
-      ],
-      keep: [
-        "Calcul GloBE complet de X : résultat GloBE, impôts couverts, SBIE, top-up",
-        "<b>Ratio d'inclusion</b> : quote-part détenue par l'UPE, directement et indirectement",
-        "Justificatif de toute QDMTT payée dans le pays X, imputée sur l'IIR"
-      ],
-      note: "Exception POPE : si une société intermédiaire est détenue à plus de 20 % par des tiers, c'est elle qui applique l'IIR en priorité ; l'UPE suisse impute alors ce montant."
-    }
+    A: { t: "Safe harbour CbCR", c: "--A",
+      s: "Un des 3 tests est satisfait : le top-up de Hong Kong est réputé nul. Aucun calcul GloBE, ni à Hong Kong ni en Suisse.",
+      note: "Enjeu purement déclaratif, et léger : il faut justifier le test, pas calculer l'ETR GloBE.",
+      hk: { tax: ["no", "Aucun top-up"], dec: ["light", "HKMTT simplifiée"],
+        d: ["<b>Déclaration HKMTT</b> : élection du CbCR Safe Harbour et test retenu, avec ses données"],
+        k: KEEP_SH },
+      ch: { tax: ["no", "Aucune IIR"], dec: ["light", "IIR simplifiée"],
+        d: ["<b>GIR</b> déposé à l'AFC : élection du safe harbour pour Hong Kong et données du test", "<b>Déclaration IIR</b> à l'AFC : top-up de Hong Kong nul"],
+        k: ["Copie de la déclaration HKMTT et du dossier du test"] } },
+    B: { t: "ETR GloBE ≥ 15 %", c: "--B",
+      s: "Aucun test n'est satisfait : la HKMTT complète est obligatoire. Elle montre un ETR GloBE d'au moins 15 % : aucun impôt complémentaire.",
+      note: "Enjeu déclaratif seul, mais lourd : c'est le calcul GloBE complet qui démontre l'absence d'impôt.",
+      hk: { tax: ["no", "Aucun top-up"], dec: ["full", "HKMTT complète"],
+        d: ["<b>Déclaration HKMTT complète</b> : résultat GloBE, impôts couverts ajustés (différés recalculés à 15 %), ETR, montant nul"],
+        k: ["<b>Retraitements GloBE</b> entité par entité", "<b>Impôts différés</b> recalculés à 15 % et suivi des reprises"] },
+      ch: { tax: ["no", "Aucune IIR"], dec: ["light", "IIR simplifiée"],
+        d: ["<b>GIR</b> déposé à l'AFC avec les données de Hong Kong", "<b>Déclaration IIR</b> à l'AFC : top-up de Hong Kong nul"],
+        k: ["Copie de la déclaration HKMTT complète"] } },
+    C: { t: "ETR GloBE < 15 %", c: "--C",
+      s: "La HKMTT complète montre un ETR GloBE inférieur à 15 % : l'impôt complémentaire est payé à Hong Kong. La Suisse n'a rien à percevoir.",
+      note: "Enjeu fiscal à Hong Kong uniquement. En Suisse, l'IIR reste simplifiée : l'insuffisance d'impôt est déjà comblée par la HKMTT.",
+      hk: { tax: ["pay", "Top-up HKMTT à payer"], dec: ["full", "HKMTT complète"],
+        d: ["<b>Déclaration HKMTT complète</b> : ETR GloBE, bénéfice excédentaire (résultat GloBE − SBIE), top-up", "<b>Paiement</b> de la HKMTT à l'IRD"],
+        k: ["Calcul GloBE complet : retraitements, impôts différés, SBIE", "Preuve de paiement"] },
+      ch: { tax: ["no", "Aucune IIR"], dec: ["light", "IIR simplifiée"],
+        d: ["<b>GIR</b> déposé à l'AFC avec les données de Hong Kong", "<b>Déclaration IIR</b> à l'AFC : application du QDMTT Safe Harbour pour Hong Kong"],
+        k: ["<b>Statut de la HKMTT</b> : QDMTT qualifiée avec QDMTT Safe Harbour (registre central OCDE)", "<b>Déclaration HKMTT</b> et <b>preuve de paiement</b>"] } }
   };
 
-  const sheet = document.getElementById('sheet'), inner = document.getElementById('sheetIn');
-  const flow = document.getElementById('flow'), grid = document.getElementById('fgrid'), svg = document.getElementById('edges');
-  const outs = [...document.querySelectorAll('.out')];
   const $ = id => document.getElementById(id);
+  const sheet = $('sheet'), inner = $('sheetIn'), flow = $('flow'), grid = $('fgrid'), svg = $('edges');
+  const outs = [...document.querySelectorAll('.out')];
   const EDGES = {
     s:  ['nS', 'q1', 'v', ''],
-    n1: ['q1', 'q2', 'h', 'Non'], n2: ['q2', 'q3', 'h', 'Non'], n3: ['q3', 'oD', 'elbow', 'Non'],
-    y1: ['q1', 'oA', 'v', 'Oui'], y2: ['q2', 'oB', 'v', 'Oui'], y3: ['q3', 'oC', 'v', 'Oui']
+    n1: ['q1', 'q2', 'h', 'Non'],
+    y1: ['q1', 'oA', 'v', 'Oui'],
+    y2: ['q2', 'oB', 'v', 'Oui'],
+    n2: ['q2', 'oC', 'elbow', 'Non']
   };
-  const ROUTE = { A: ['s', 'y1'], B: ['s', 'n1', 'y2'], C: ['s', 'n1', 'n2', 'y3'], D: ['s', 'n1', 'n2', 'n3'] };
-  const QS = { A: ['q1'], B: ['q1', 'q2'], C: ['q1', 'q2', 'q3'], D: ['q1', 'q2', 'q3'] };
-  const NS = 'http://www.w3.org/2000/svg';
+  const ROUTE = { A: ['s', 'y1'], B: ['s', 'n1', 'y2'], C: ['s', 'n1', 'n2'] };
+  const QS = { A: ['q1'], B: ['q1', 'q2'], C: ['q1', 'q2'] };
   let cur = null, geo = {};
-
   const marker = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>`;
 
   function layout() {
@@ -364,14 +400,13 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
     }
     paint(false);
   }
-
   function paint(animate) {
     if (!geo.s) return;
     const route = cur ? ROUTE[cur] : [];
     let h = `<defs>${marker('ah', '#CFCBC1')}${marker('ahOn', '#13294B')}</defs><g class="base">`;
     for (const [k, e] of Object.entries(geo)) h += `<path d="${e.d}" marker-end="url(#${route.includes(k) ? 'ahOn' : 'ah'})"/>`;
     h += '</g><g class="hot">';
-    route.forEach(k => h += `<path data-k="${k}" d="${geo[k].d}"/>`);
+    route.forEach(k => h += `<path d="${geo[k].d}"/>`);
     h += '</g>';
     for (const [k, e] of Object.entries(geo)) if (e.lbl) h += `<text x="${e.lx}" y="${e.ly}" text-anchor="${e.anchor}" class="${route.includes(k) ? 'on' : ''}">${e.lbl}</text>`;
     svg.innerHTML = h;
@@ -387,22 +422,20 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
   }
 
   const li = a => a.map(x => `<li>${x}</li>`).join('');
+  const col = (cc, name, o) => `<div class="ctry lst"><h3>${cc}${name}</h3>
+    <div class="pillrow"><div class="${o.tax[0]}"><span class="l">Impôt</span>${o.tax[1]}</div><div class="${o.dec[0]}"><span class="l">Déclaration</span>${o.dec[1]}</div></div>
+    <h4>À déclarer</h4><ul>${li(o.d)}</ul><h4>À conserver</h4><ul>${li(o.k)}</ul></div>`;
   const render = k => {
     const o = O[k];
-    return `<div class="c1"><div class="sh-top"><span class="sh-k">${k}</span><h2>${o.t}</h2></div>
-      <p class="sh-sub">${o.s}</p>
-      <div class="duo"><div><div class="l">QDMTT · pays X</div><div class="v">${o.loc[0]}</div><div class="x">${o.loc[1]}</div></div>
-      <div><div class="l">IIR · UPE suisse</div><div class="v">${o.ch[0]}</div><div class="x">${o.ch[1]}</div></div></div>
-      <p class="callout">${o.note}</p></div>
-      <div class="lst"><h3>À déclarer <i>GIR et déclarations</i></h3><ul>${li(o.dec)}</ul></div>
-      <div class="lst"><h3>À conserver <i>sur demande de l'AFC ou du fisc local</i></h3><ul>${li(o.keep)}</ul></div>`;
+    return `<div class="c1"><div class="sh-top"><span class="sh-k">${k}</span><h2>${o.t}</h2></div><p class="sh-sub">${o.s}</p><p class="callout">${o.note}</p></div>
+      ${col('<span class="cc hk">HK</span>', 'Hong Kong', o.hk)}${col('<span class="cc ch"></span>', 'Suisse · UPE (AFC, Berne)', o.ch)}`;
   };
-
   const select = (k, scroll) => {
     if (k === cur) return; cur = k;
     flow.classList.add('sel');
     outs.forEach(b => { const on = b.dataset.o === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    ['q1', 'q2', 'q3'].forEach(q => $(q).classList.toggle('on', QS[k].includes(q)));
+    document.querySelectorAll('.cell').forEach(c => c.classList.toggle('on', c.classList.contains('c' + k)));
+    ['q1', 'q2'].forEach(q => $(q).classList.toggle('on', QS[k].includes(q)));
     sheet.style.setProperty('--c', `var(${O[k].c})`);
     paint(true);
     const put = () => { inner.innerHTML = render(k); inner.classList.remove('swap'); };
@@ -410,10 +443,9 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
     if (scroll && innerWidth <= 820) sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   outs.forEach(b => b.addEventListener('click', () => select(b.dataset.o, true)));
-
   new ResizeObserver(layout).observe(grid);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
-  select('A');
+  select('C');
   layout();
 })();
 </script>
