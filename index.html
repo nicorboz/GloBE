@@ -170,13 +170,18 @@ header.intro p{color:var(--ink-2);max-width:640px;font-size:15.5px}
 .bl{font-size:13px;font-weight:600;color:var(--ink)}
 .bl small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
 .bt{position:relative;height:16px;background:var(--line-2);border-radius:999px}
-.bt i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;width:calc(var(--v)/20*100%);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s var(--ease)}
+.bt i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;width:calc((var(--v) - 12)/5.5*100%);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s var(--ease)}
 .bars.in .bt i{transform:scaleX(1)}
 .bars .bar:nth-child(2) i{transition-delay:.1s}.bars .bar:nth-child(3) i{transition-delay:.2s}.bars .bar:nth-child(4) i{transition-delay:.3s}
-.bt .ref{position:absolute;left:calc(15/20*100%);top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ink);opacity:.55}
+.bt .ref{position:absolute;left:calc(3/5.5*100%);top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ink);opacity:.55}
 .bar b{white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
 .ax{position:relative;height:16px}
-.ax em{position:absolute;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;color:var(--ink-2)}
+.bt .ref.r16{left:calc(4/5.5*100%);border-left-color:var(--amber);opacity:.9}
+.ax .a16{color:var(--amber)}
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-6px 0 18px}
+.gaps .gapline{margin:0;max-width:none}
+@media (max-width:820px){.gaps{grid-template-columns:1fr}}
+.ax em{position:absolute;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;color:var(--ink-2)}
 @media (max-width:620px){.bar,.axis{grid-template-columns:1fr 70px;row-gap:4px}.bl{grid-column:1/-1}.axis span:first-child{display:none}}
 .gapline{font-size:13px;color:var(--ink-2);background:var(--bg);border-left:3px solid var(--navy);padding:9px 12px;border-radius:0 8px 8px 0;margin:-6px 0 18px;max-width:860px}
 .swipe{display:none;font-size:11.5px;color:var(--muted);margin-bottom:6px}
@@ -345,17 +350,20 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
 
   <section class="card cg rise" id="plusvalue" style="animation-delay:.22s">
     <div class="eyebrow">Exemple · filiale à Hong Kong</div>
-    <h2 style="font-size:21px;margin-top:4px">Taux statutaire de 16,5 %, mais quatre ETR différents</h2>
-    <p class="hyp">Hypothèses : bénéfice d'exploitation de <strong>100</strong>, dont <strong>40 d'amortissement fiscal accéléré</strong> (base imposable de 60, taux de 16,5 %) ; <strong>plus-value de 50</strong> sur la cession de placements financiers (titres de portefeuille, fonds), exonérée à Hong Kong car de nature capitale ; SBIE de 10 ; exercice ouvert en 2025.</p>
+    <h2 style="font-size:21px;margin-top:4px">Taux statutaire de 16,5 %, mais un ETR HKMTT de 14,62 %</h2>
+    <p class="hyp">Hypothèses : résultat d'exploitation comptable de <strong>96,16</strong> ; provision de <strong>3,84</strong> non déductible cette année (déductible plus tard), d'où une base imposable de <strong>100</strong> et un <strong>produit d'impôt différé</strong> ; <strong>plus-value de 12,74</strong> sur la cession de placements financiers, exonérée à Hong Kong car de nature capitale ; résultat avant impôt de <strong>108,9</strong> ; SBIE de 10 ; exercice ouvert en 2025.</p>
 
     <div class="bars" id="bars">
-      <div class="bar"><span class="bl">Statutaire (Hong Kong)<small>9,9 ÷ 60 (base imposable)</small></span><div class="bt"><i style="--v:16.5;background:var(--A)"></i><em class="ref"></em></div><b>16,5 %</b></div>
-      <div class="bar"><span class="bl">CbCR fiscal<small>9,9 ÷ 150 · impôt courant seul</small></span><div class="bt"><i style="--v:6.6;background:#9AA3B0"></i><em class="ref"></em></div><b>6,6 %</b></div>
-      <div class="bar"><span class="bl">Test CbCR Safe Harbour<small>(9,9 + 6,6) ÷ 150 · seuil 16 %</small></span><div class="bt"><i style="--v:11;background:var(--amber)"></i><em class="ref"></em></div><b>11,0 %</b></div>
-      <div class="bar"><span class="bl">HKMTT (GloBE)<small>(9,9 + 6,0) ÷ 150</small></span><div class="bt"><i style="--v:10.6;background:var(--C)"></i><em class="ref"></em></div><b>10,6 %</b></div>
-      <div class="axis"><span></span><div class="ax"><em style="left:calc(15/20*100%)">15 %</em></div><span></span></div>
+      <div class="bar"><span class="bl">Statutaire (Hong Kong)<small>16,5 ÷ 100 (base imposable)</small></span><div class="bt"><i style="--v:16.5;background:var(--A)"></i><em class="ref"></em></div><b>16,50 %</b></div>
+      <div class="bar"><span class="bl">CbCR fiscal<small>16,5 ÷ 108,9 · impôt courant seul</small></span><div class="bt"><i style="--v:15.15;background:#9AA3B0"></i><em class="ref"></em></div><b>15,15 %</b></div>
+      <div class="bar"><span class="bl">Test CbCR Safe Harbour<small>(16,5 − 0,63) ÷ 108,9 · seuil 16 %</small></span><div class="bt"><i style="--v:14.57;background:var(--amber)"></i><em class="ref"></em><em class="ref r16"></em></div><b>14,57 %</b></div>
+      <div class="bar"><span class="bl">HKMTT (GloBE)<small>(16,5 − 0,58) ÷ 108,9</small></span><div class="bt"><i style="--v:14.62;background:var(--C)"></i><em class="ref"></em></div><b>14,62 %</b></div>
+      <div class="axis"><span></span><div class="ax"><em style="left:0">12 %</em><em style="left:calc(3/5.5*100%)">15 %</em><em class="a16" style="left:calc(4/5.5*100%)">16 %</em></div><span></span></div>
     </div>
-    <p class="gapline">Écart entre le CbCR fiscal et le test du safe harbour : <strong>4,4 points</strong>, soit l'impôt différé (6,6 ÷ 150), ignoré par le CbCR fiscal mais retenu pour le test.</p>
+    <div class="gaps">
+      <p class="gapline"><b>CbCR fiscal → test : −0,58 point.</b> Le test retient le produit d'impôt différé (0,63 ÷ 108,9), que le CbCR fiscal ignore.</p>
+      <p class="gapline"><b>Test → HKMTT : +0,05 point.</b> Recalculé à 15 %, le produit d'impôt différé passe de 0,63 à 0,58 : l'impôt retenu augmente, l'ETR remonte légèrement.</p>
+    </div>
 
     <p class="swipe">Faites défiler le tableau →</p>
     <div class="tblw">
@@ -368,28 +376,28 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
         <th class="q"><span>Angle 4</span>QDMTT · HKMTT (GloBE)</th>
       </tr></thead>
       <tbody>
-        <tr><td>Plus-value de 50</td>
+        <tr><td>Plus-value de 12,74</td>
           <td>Exonérée<br><span class="chip ex">Hors base imposable</span></td>
           <td>Incluse dans le résultat avant impôt<br><span class="chip io">Information</span></td>
           <td>Incluse dans le résultat avant impôt du CbCR<br><span class="chip in">Aucun retraitement</span></td>
           <td class="q">Imposable : incluse dans le résultat GloBE<br><span class="chip in">Exonération locale ignorée</span></td></tr>
-        <tr><td>Résultat retenu</td><td>60 <small>(base imposable)</small></td><td>150</td><td>150</td><td class="q">150</td></tr>
-        <tr><td>Impôt courant</td><td>9,9</td><td>9,9</td><td>9,9</td><td class="q">9,9</td></tr>
-        <tr><td>Impôt différé</td><td>—</td><td>Exclu</td><td>6,6 <small>(40 × 16,5 %)</small></td><td class="q">6,0 <small>(recalculé à 15 % : 40 × 15 %)</small></td></tr>
-        <tr><td>Impôt retenu</td><td>9,9</td><td>9,9</td><td>16,5</td><td class="q">15,9</td></tr>
-        <tr class="etr"><td>ETR</td><td>16,5 %</td><td>6,6 %</td><td>11,0 %</td><td class="q">10,6 %</td></tr>
+        <tr><td>Résultat retenu</td><td>100 <small>(base imposable)</small></td><td>108,9</td><td>108,9</td><td class="q">108,9</td></tr>
+        <tr><td>Impôt courant</td><td>16,5</td><td>16,5</td><td>16,5</td><td class="q">16,5</td></tr>
+        <tr><td>Impôt différé</td><td>—</td><td>Exclu</td><td>−0,63 <small>(produit : 3,84 × 16,5 %)</small></td><td class="q">−0,58 <small>(recalculé à 15 % : 3,84 × 15 %)</small></td></tr>
+        <tr><td>Impôt retenu</td><td>16,5</td><td>16,5</td><td>15,87</td><td class="q">15,92</td></tr>
+        <tr class="etr"><td>ETR</td><td>16,50 %</td><td>15,15 %</td><td>14,57 %</td><td class="q">14,62 %</td></tr>
         <tr><td>Conséquence</td>
           <td>Aucun impôt sur la plus-value</td>
           <td>Aucune : sert à l'analyse des risques</td>
-          <td><span class="res ko">✕ 11,0 % &lt; 16 %</span><br>Test échoué → HKMTT complète</td>
-          <td class="q"><span class="res ko">✕ 10,6 % &lt; 15 %</span><br>Top-up = 4,4 % × (150 − 10) = <strong>6,2</strong>, payé à Hong Kong<br><span class="go" style="background:var(--C)">Issue C · enjeu fiscal</span></td></tr>
+          <td><span class="res ko">✕ 14,57 % &lt; 16 %</span><br>Test échoué → HKMTT complète</td>
+          <td class="q"><span class="res ko">✕ 14,62 % &lt; 15 %</span><br>Top-up = 0,38 % × (108,9 − 10) = <strong>0,37</strong>, payé à Hong Kong<br><span class="go" style="background:var(--C)">Issue C · enjeu fiscal</span></td></tr>
       </tbody>
     </table>
     </div>
     <div class="cg-notes">
-      <div><b>Deux effets se cumulent.</b> La <b>base</b> : la plus-value exonérée entre dans le résultat du CbCR et dans le résultat GloBE. L'<b>impôt</b> : le CbCR fiscal ignore l'impôt différé, le test le retient (6,6), la HKMTT le recalcule à 15 % (6,0).</div>
-      <div><b>Seuil de bascule.</b> Avec ces hypothèses, l'ETR HKMTT passe sous 15 % dès que les plus-values exonérées dépassent <strong>6</strong> (15,9 ÷ 15 % − 100).</div>
-      <div><b>À retenir.</b> Ni le taux statutaire (16,5 %) ni l'ETR du CbCR fiscal (6,6 %) ne prédisent le résultat du test ou de la HKMTT. Il faut repartir des états financiers qualifiés et des retraitements GloBE.</div>
+      <div><b>Trois effets successifs.</b> La plus-value exonérée élargit la base (16,50 → 15,15 %). Le produit d'impôt différé réduit l'impôt du test (15,15 → 14,57 %). Son recalcul à 15 % le réduit à son tour (14,57 → 14,62 %).</div>
+      <div><b>Sens du recalcul à 15 %.</b> Un <b>produit</b> d'impôt différé recalculé à 15 % diminue : l'ETR HKMTT remonte. Avec une <b>charge</b> d'impôt différé, l'effet serait inverse : l'ETR HKMTT baisserait.</div>
+      <div><b>À retenir.</b> Un ETR de 15,15 % dans le CbCR fiscal ne garantit rien : le test du safe harbour échoue et un top-up reste dû à Hong Kong.</div>
     </div>
   </section>
 
