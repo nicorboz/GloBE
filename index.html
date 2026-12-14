@@ -178,6 +178,7 @@ header.intro p{color:var(--ink-2);max-width:640px;font-size:15.5px}
 .ax{position:relative;height:16px}
 .ax em{position:absolute;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;color:var(--ink-2)}
 @media (max-width:620px){.bar,.axis{grid-template-columns:1fr 70px;row-gap:4px}.bl{grid-column:1/-1}.axis span:first-child{display:none}}
+.gapline{font-size:13px;color:var(--ink-2);background:var(--bg);border-left:3px solid var(--navy);padding:9px 12px;border-radius:0 8px 8px 0;margin:-6px 0 18px;max-width:860px}
 .swipe{display:none;font-size:11.5px;color:var(--muted);margin-bottom:6px}
 @media (max-width:620px){.cg{padding:18px}.seg button{font-size:11.5px;padding:6px 9px;white-space:nowrap}.swipe{display:block}}
 /* bottom strip */
@@ -344,16 +345,17 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
 
   <section class="card cg rise" id="plusvalue" style="animation-delay:.22s">
     <div class="eyebrow">Exemple · filiale à Hong Kong</div>
-    <h2 style="font-size:21px;margin-top:4px">Taux statutaire de 16,5 %, mais ETR HKMTT de 11 % : l'effet des plus-values exonérées</h2>
-    <p class="hyp">Hypothèses : bénéfice d'exploitation de <strong>100</strong>, imposé à 16,5 % ; <strong>plus-value de 50</strong> sur la cession de placements financiers (titres de portefeuille, fonds), exonérée à Hong Kong car de nature capitale ; SBIE de 10 ; pas d'impôt différé ; exercice ouvert en 2025.</p>
+    <h2 style="font-size:21px;margin-top:4px">Taux statutaire de 16,5 %, mais quatre ETR différents</h2>
+    <p class="hyp">Hypothèses : bénéfice d'exploitation de <strong>100</strong>, dont <strong>40 d'amortissement fiscal accéléré</strong> (base imposable de 60, taux de 16,5 %) ; <strong>plus-value de 50</strong> sur la cession de placements financiers (titres de portefeuille, fonds), exonérée à Hong Kong car de nature capitale ; SBIE de 10 ; exercice ouvert en 2025.</p>
 
     <div class="bars" id="bars">
-      <div class="bar"><span class="bl">Statutaire (Hong Kong)<small>16,5 ÷ 100</small></span><div class="bt"><i style="--v:16.5;background:var(--A)"></i><em class="ref"></em></div><b>16,5 %</b></div>
-      <div class="bar"><span class="bl">CbCR fiscal<small>16,5 ÷ 150</small></span><div class="bt"><i style="--v:11;background:#9AA3B0"></i><em class="ref"></em></div><b>11,0 %</b></div>
-      <div class="bar"><span class="bl">Test CbCR Safe Harbour<small>16,5 ÷ 150 · seuil 16 %</small></span><div class="bt"><i style="--v:11;background:var(--amber)"></i><em class="ref"></em></div><b>11,0 %</b></div>
-      <div class="bar"><span class="bl">HKMTT (GloBE)<small>16,5 ÷ 150</small></span><div class="bt"><i style="--v:11;background:var(--C)"></i><em class="ref"></em></div><b>11,0 %</b></div>
+      <div class="bar"><span class="bl">Statutaire (Hong Kong)<small>9,9 ÷ 60 (base imposable)</small></span><div class="bt"><i style="--v:16.5;background:var(--A)"></i><em class="ref"></em></div><b>16,5 %</b></div>
+      <div class="bar"><span class="bl">CbCR fiscal<small>9,9 ÷ 150 · impôt courant seul</small></span><div class="bt"><i style="--v:6.6;background:#9AA3B0"></i><em class="ref"></em></div><b>6,6 %</b></div>
+      <div class="bar"><span class="bl">Test CbCR Safe Harbour<small>(9,9 + 6,6) ÷ 150 · seuil 16 %</small></span><div class="bt"><i style="--v:11;background:var(--amber)"></i><em class="ref"></em></div><b>11,0 %</b></div>
+      <div class="bar"><span class="bl">HKMTT (GloBE)<small>(9,9 + 6,0) ÷ 150</small></span><div class="bt"><i style="--v:10.6;background:var(--C)"></i><em class="ref"></em></div><b>10,6 %</b></div>
       <div class="axis"><span></span><div class="ax"><em style="left:calc(15/20*100%)">15 %</em></div><span></span></div>
     </div>
+    <p class="gapline">Écart entre le CbCR fiscal et le test du safe harbour : <strong>4,4 points</strong>, soit l'impôt différé (6,6 ÷ 150), ignoré par le CbCR fiscal mais retenu pour le test.</p>
 
     <p class="swipe">Faites défiler le tableau →</p>
     <div class="tblw">
@@ -371,21 +373,23 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
           <td>Incluse dans le résultat avant impôt<br><span class="chip io">Information</span></td>
           <td>Incluse dans le résultat avant impôt du CbCR<br><span class="chip in">Aucun retraitement</span></td>
           <td class="q">Imposable : incluse dans le résultat GloBE<br><span class="chip in">Exonération locale ignorée</span></td></tr>
-        <tr><td>Résultat retenu</td><td>100</td><td>150</td><td>150</td><td class="q">150</td></tr>
-        <tr><td>Impôt retenu</td><td>16,5</td><td>16,5 <small>(impôt dû)</small></td><td>16,5 <small>(courant + différé)</small></td><td class="q">16,5 <small>(impôts couverts ajustés)</small></td></tr>
-        <tr class="etr"><td>ETR</td><td>16,5 %</td><td>11,0 %</td><td>11,0 %</td><td class="q">11,0 %</td></tr>
+        <tr><td>Résultat retenu</td><td>60 <small>(base imposable)</small></td><td>150</td><td>150</td><td class="q">150</td></tr>
+        <tr><td>Impôt courant</td><td>9,9</td><td>9,9</td><td>9,9</td><td class="q">9,9</td></tr>
+        <tr><td>Impôt différé</td><td>—</td><td>Exclu</td><td>6,6 <small>(40 × 16,5 %)</small></td><td class="q">6,0 <small>(recalculé à 15 % : 40 × 15 %)</small></td></tr>
+        <tr><td>Impôt retenu</td><td>9,9</td><td>9,9</td><td>16,5</td><td class="q">15,9</td></tr>
+        <tr class="etr"><td>ETR</td><td>16,5 %</td><td>6,6 %</td><td>11,0 %</td><td class="q">10,6 %</td></tr>
         <tr><td>Conséquence</td>
           <td>Aucun impôt sur la plus-value</td>
           <td>Aucune : sert à l'analyse des risques</td>
           <td><span class="res ko">✕ 11,0 % &lt; 16 %</span><br>Test échoué → HKMTT complète</td>
-          <td class="q"><span class="res ko">✕ 11,0 % &lt; 15 %</span><br>Top-up = 4,0 % × (150 − 10) = <strong>5,6</strong>, payé à Hong Kong<br><span class="go" style="background:var(--C)">Issue C · enjeu fiscal</span></td></tr>
+          <td class="q"><span class="res ko">✕ 10,6 % &lt; 15 %</span><br>Top-up = 4,4 % × (150 − 10) = <strong>6,2</strong>, payé à Hong Kong<br><span class="go" style="background:var(--C)">Issue C · enjeu fiscal</span></td></tr>
       </tbody>
     </table>
     </div>
     <div class="cg-notes">
-      <div><b>Même impôt, autre base.</b> L'impôt de 16,5 est identique sous tous les angles. Hong Kong exonère la plus-value (base de 100) ; les règles Pillar 2 l'intègrent au résultat GloBE (base de 150) sans impôt en face : l'ETR baisse.</div>
-      <div><b>Seuil de bascule.</b> ETR HKMTT = 16,5 % ÷ (1 + plus-values exonérées / bénéfice imposable). Il passe sous 15 % dès que les plus-values exonérées dépassent <strong>10 % du bénéfice imposable</strong> (ici : plus de 10 sur 100).</div>
-      <div><b>À retenir.</b> Un taux statutaire supérieur à 15 % ne garantit pas l'absence de top-up. Les produits exonérés localement doivent être identifiés dès le test du safe harbour, qu'ils font aussi échouer.</div>
+      <div><b>Deux effets se cumulent.</b> La <b>base</b> : la plus-value exonérée entre dans le résultat du CbCR et dans le résultat GloBE. L'<b>impôt</b> : le CbCR fiscal ignore l'impôt différé, le test le retient (6,6), la HKMTT le recalcule à 15 % (6,0).</div>
+      <div><b>Seuil de bascule.</b> Avec ces hypothèses, l'ETR HKMTT passe sous 15 % dès que les plus-values exonérées dépassent <strong>6</strong> (15,9 ÷ 15 % − 100).</div>
+      <div><b>À retenir.</b> Ni le taux statutaire (16,5 %) ni l'ETR du CbCR fiscal (6,6 %) ne prédisent le résultat du test ou de la HKMTT. Il faut repartir des états financiers qualifiés et des retraitements GloBE.</div>
     </div>
   </section>
 
