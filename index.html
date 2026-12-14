@@ -138,6 +138,35 @@ header.intro p{color:var(--ink-2);max-width:640px;font-size:15.5px}
 .lst li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:2px;background:var(--c);opacity:.85}
 .lst li b{color:var(--ink);font-weight:600}
 
+/* capital gain */
+.cg{padding:24px 28px;margin-bottom:22px}
+.cg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.cg-head h2{font-size:21px}
+.cg .hyp{font-size:13px;color:var(--ink-2);margin:6px 0 14px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;color:var(--muted);transition:background-color .25s,color .25s}
+.seg button.on{background:var(--navy);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.cgt{width:100%;min-width:760px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.cgt th{text-align:left;padding:10px 12px;font-size:12px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--line);vertical-align:bottom}
+.cgt th span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cgt td{padding:9px 12px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top}
+.cgt td:first-child{font-weight:600;color:var(--ink);width:16%}
+.cgt .q{background:#FBF6EC}
+.cgt th.q{border-bottom-color:var(--amber-line)}
+.cgt tr.etr td{font-family:var(--serif);font-size:22px;color:var(--ink)}
+.cgt tr.etr td:first-child{font-family:var(--sans);font-size:13px}
+.cgt .chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px}
+.chip.ex{background:var(--A-soft);color:var(--A)}.chip.in{background:var(--C-soft);color:var(--C)}.chip.io{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.cgt .flip{transition:opacity .25s}.cgt .flip.fade{opacity:0}
+.res{font-weight:600}.res.ko{color:var(--C)}.res.ok{color:var(--A)}
+.go{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
+.cg-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.cg-notes div{font-size:12.5px;color:var(--ink-2);line-height:1.5;background:var(--bg);border-radius:10px;padding:10px 12px}
+.cg-notes b{color:var(--ink)}
+@media (max-width:980px){.cg-notes{grid-template-columns:1fr}}
+.swipe{display:none;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+@media (max-width:620px){.cg{padding:18px}.seg button{font-size:11.5px;padding:6px 9px;white-space:nowrap}.swipe{display:block}}
 /* bottom strip */
 .strip{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;padding-bottom:28px}
 .strip>*{min-width:0}
@@ -228,7 +257,7 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
 <div class="top">
   <div class="wrap">
     <div class="brand"><span class="cc hk">HK</span><span class="cc ch" aria-hidden="true"></span>Pilier 2 · Filiale à Hong Kong, UPE en Suisse</div>
-    <nav aria-label="Sections"><a href="#arbre">Arbre</a><a href="#tests">Tests safe harbour</a><a href="#calendrier">Calendrier</a></nav>
+    <nav aria-label="Sections"><a href="#arbre">Arbre</a><a href="#plusvalue">Plus-values</a><a href="#tests">Tests safe harbour</a><a href="#calendrier">Calendrier</a></nav>
   </div>
 </div>
 
@@ -298,6 +327,52 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
     <aside class="card sheet rise" id="sheet" style="animation-delay:.2s" aria-live="polite">
       <div class="sheet-in" id="sheetIn"></div>
     </aside>
+  </section>
+
+  <section class="card cg rise" id="plusvalue" style="animation-delay:.22s">
+    <div class="cg-head">
+      <div>
+        <div class="eyebrow">Exemple · filiale à Hong Kong</div>
+        <h2>Une plus-value exonérée à Hong Kong, quatre ETR différents</h2>
+      </div>
+      <div class="seg" role="group" aria-label="Nature de la plus-value">
+        <button type="button" class="on" data-g="in">Immeuble ou titres &lt; 10 %</button>
+        <button type="button" data-g="ex">Participation ≥ 10 %</button>
+      </div>
+    </div>
+    <p class="hyp">Hypothèses : bénéfice d'exploitation de <strong>100</strong>, imposé à 16,5 % ; <strong>plus-value de 50</strong>, exonérée à Hong Kong (gain en capital) ; SBIE de 10 ; pas d'impôt différé ; exercice ouvert en 2025 (taux transitoire de 16 %).</p>
+    <p class="swipe">Faites défiler le tableau →</p>
+    <div class="tblw">
+    <table class="cgt">
+      <thead><tr>
+        <th></th>
+        <th><span>Angle 1</span>Statutaire (Hong Kong)</th>
+        <th><span>Angle 2</span>CbCR fiscal</th>
+        <th><span>Angle 3</span>Test CbCR Safe Harbour</th>
+        <th class="q"><span>Angle 4</span>QDMTT · HKMTT (GloBE)</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Plus-value de 50</td>
+          <td>Exonérée<br><span class="chip ex">Hors base imposable</span></td>
+          <td>Incluse dans le résultat avant impôt<br><span class="chip io">Information</span></td>
+          <td>Incluse dans le résultat avant impôt du CbCR<br><span class="chip in">Aucun retraitement</span></td>
+          <td class="q flip" id="g1"></td></tr>
+        <tr><td>Résultat retenu</td><td>100</td><td>150</td><td>150</td><td class="q flip" id="g2"></td></tr>
+        <tr><td>Impôt retenu</td><td>16,5</td><td>16,5 <small>(impôt dû)</small></td><td>16,5 <small>(courant + différé)</small></td><td class="q">16,5 <small>(impôts couverts ajustés)</small></td></tr>
+        <tr class="etr"><td>ETR</td><td>16,5 %</td><td>11,0 %</td><td>11,0 %</td><td class="q flip" id="g3"></td></tr>
+        <tr><td>Conséquence</td>
+          <td>Aucun impôt sur la plus-value</td>
+          <td>Aucune : sert à l'analyse des risques</td>
+          <td><span class="res ko">✕ 11,0 % &lt; 16 %</span><br>Test échoué → HKMTT complète</td>
+          <td class="q flip" id="g4"></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cg-notes">
+      <div><b>GloBE ignore les exonérations locales.</b> Un gain exonéré à Hong Kong entre dans le résultat GloBE sans impôt en face : l'ETR GloBE baisse. Seules les exclusions prévues par les règles GloBE jouent, par exemple les gains sur participations d'au moins 10 % («&nbsp;Excluded Equity Gain&nbsp;»).</div>
+      <div><b>Le safe harbour ne retraite pas.</b> Le test part du résultat avant impôt du CbCR, plus-value comprise, même lorsqu'elle est exclue en GloBE. Il peut donc échouer alors qu'aucun top-up n'est dû au final (issue B).</div>
+      <div><b>Immeuble situé à Hong Kong :</b> une élection permet d'étaler le gain net sur l'exercice et les 4 précédents (art. 3.2.6 des règles types), ce qui peut réduire ou supprimer le top-up de l'exercice.</div>
+    </div>
   </section>
 
   <section class="strip">
@@ -490,6 +565,24 @@ footer{padding:18px 0 34px;font-size:11.5px;color:var(--muted);border-top:1px so
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
   select('C');
   layout();
+
+  // capital gain toggle
+  const G = {
+    in: ['Imposable : incluse dans le résultat GloBE<br><span class="chip in">Exonération locale ignorée</span>', '150', '11,0 %',
+         '<span class="res ko">✕ 11,0 % &lt; 15 %</span><br>Top-up = 4,0 % × (150 − 10) = <strong>5,6</strong>, payé à Hong Kong<br><span class="go" style="background:var(--C)">Issue C · enjeu fiscal</span>'],
+    ex: ['Exclue du résultat GloBE<br><span class="chip ex">Excluded Equity Gain</span>', '100', '16,5 %',
+         '<span class="res ok">✓ 16,5 % ≥ 15 %</span><br>Aucun top-up<br><span class="go" style="background:var(--B)">Issue B · enjeu déclaratif seul</span>']
+  };
+  const gBtns = [...document.querySelectorAll('.seg button')];
+  const setG = (k, anim) => {
+    gBtns.forEach(b => { const on = b.dataset.g === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const cells = ['g1', 'g2', 'g3', 'g4'].map(id => document.getElementById(id));
+    const put = () => cells.forEach((c, i) => { c.innerHTML = G[k][i]; c.classList.remove('fade'); });
+    if (!anim) return put();
+    cells.forEach(c => c.classList.add('fade')); setTimeout(put, 200);
+  };
+  gBtns.forEach(b => b.addEventListener('click', () => setG(b.dataset.g, true)));
+  setG('in', false);
 })();
 </script>
 </body>
